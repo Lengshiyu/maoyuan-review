@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>马原期末复习 · 通用分享版</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  html, body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .md-body { line-height: 1.75; color: #1f2937; }
+  .md-body h1 { font-size: 1.8rem; font-weight: 700; margin: 1.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid #fca5a5; color: #b91c1c; }
+  .md-body h2 { font-size: 1.4rem; font-weight: 700; margin: 1.3rem 0 .8rem; padding-left: .6rem; border-left: 4px solid #ef4444; color: #991b1b; }
+  .md-body h3 { font-size: 1.15rem; font-weight: 700; margin: 1rem 0 .6rem; color: #b91c1c; }
+  .md-body h4 { font-size: 1rem; font-weight: 700; margin: .8rem 0 .4rem; color: #7f1d1d; }
+  .md-body p { margin: .6rem 0; }
+  .md-body ul { list-style: disc; padding-left: 1.5rem; margin: .5rem 0; }
+  .md-body ol { list-style: decimal; padding-left: 1.5rem; margin: .5rem 0; }
+  .md-body li { margin: .25rem 0; }
+  .md-body blockquote { border-left: 4px solid #fbbf24; background: #fffbeb; color: #78350f; padding: .6rem 1rem; margin: .8rem 0; border-radius: 0 .4rem .4rem 0; }
+  .md-body code { background: #fef2f2; color: #b91c1c; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  .md-body pre { background: #1f2937; color: #f9fafb; padding: 1rem; border-radius: .5rem; overflow-x: auto; }
+  .md-body pre code { background: transparent; color: inherit; padding: 0; }
+  .md-body table { border-collapse: collapse; margin: .8rem 0; width: 100%; font-size: .92em; }
+  .md-body th, .md-body td { border: 1px solid #e5e7eb; padding: .5rem .8rem; text-align: left; }
+  .md-body th { background: #fef2f2; color: #991b1b; font-weight: 700; }
+  .md-body tr:nth-child(2n) td { background: #fafafa; }
+  .md-body strong { color: #b91c1c; font-weight: 700; }
+  .md-body hr { border: none; border-top: 1px dashed #e5e7eb; margin: 1.5rem 0; }
+  .md-body input[type=checkbox] { margin-right: .3rem; }
+  .nav-btn.active { background: linear-gradient(135deg, #ef4444, #b91c1c); color: white; box-shadow: 0 4px 12px rgba(239,68,68,.3); }
+  .nav-btn { transition: all .2s; }
+  .nav-btn:not(.active):hover { background: #fef2f2; color: #b91c1c; }
+  .level-S { background: linear-gradient(135deg, #dc2626, #7f1d1d); color: white; }
+  .level-A { background: linear-gradient(135deg, #f97316, #c2410c); color: white; }
+  .level-B { background: linear-gradient(135deg, #eab308, #a16207); color: white; }
+  .level-C { background: linear-gradient(135deg, #84cc16, #4d7c0f); color: white; }
+  .heatcell { transition: transform .15s; }
+  .heatcell:hover { transform: translateY(-2px) scale(1.02); }
+  .hex-line { width: 60px; height: 8px; margin: 4px 0; border-radius: 2px; display: flex; align-items: center; justify-content: center; }
+  .hex-yang { background: #1f2937; }
+  .hex-yin { background: #1f2937; position: relative; }
+  .hex-yin::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 8px; transform: translateX(-50%); background: white; }
+  .hex-changing { box-shadow: 0 0 0 2px #ef4444; }
+  details > summary { cursor: pointer; }
+  details[open] > summary { color: #b91c1c; font-weight: 700; }
+  .glow { animation: glow 2s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 5px rgba(239,68,68,.3); } 50% { box-shadow: 0 0 20px rgba(239,68,68,.6); } }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: #fef2f2; }
+  @media print { #sidebar, #topbar { display: none; } #main { margin-left: 0 !important; } }
+</style>
+</head>
+<body class="bg-red-50">
+
+<!-- 侧边栏 -->
+<aside id="sidebar" class="fixed left-0 top-0 h-screen w-64 bg-gradient-to-b from-red-700 to-red-900 text-white overflow-y-auto shadow-2xl z-30">
+  <div class="p-4 border-b border-red-600">
+    <div class="text-xl font-bold flex items-center"><i class="fa fa-flag mr-2"></i>马原 · 期末复习</div>
+    <div class="text-xs text-red-200 mt-1">通用分享版</div>
+    <div id="countdown" class="mt-3 bg-white/10 rounded p-2 text-center text-sm"></div>
+  </div>
+  <nav class="p-2 space-y-1">
+    <button data-view="home" class="nav-btn active w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-home w-5"></i> 首页 / 导览</button>
+    <button data-view="predict" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-bullseye w-5"></i> 主观题预测</button>
+    <button data-view="quickref" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-bolt w-5"></i> 易混冲刺速记</button>
+    <div class="px-3 pt-3 pb-1 text-xs text-red-200 uppercase">复习材料</div>
+    <button data-view="plan" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-calendar w-5"></i> 00 复习计划</button>
+
+    <button data-view="core" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-book w-5"></i> 01 核心考点</button>
+
+    <button data-view="templates" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-edit w-5"></i> 02 主观题模板</button>
+    <button data-view="confuse" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-random w-5"></i> 03 易混淆点</button>
+    <div class="px-3 pt-3 pb-1 text-xs text-red-200 uppercase">轻松一刻</div>
+    <button data-view="meihua" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-yin-yang w-5"></i> 梅花易数(娱乐)</button>
+    <button data-view="about" class="nav-btn w-full text-left px-3 py-2 rounded text-sm flex items-center"><i class="fa fa-info-circle w-5"></i> 关于本页</button>
+  </nav>
+  <div class="p-3 mt-2 text-xs text-red-200 border-t border-red-600">
+    <div class="mb-1"><i class="fa fa-heart text-red-300"></i> 单文件 · 离线可用 · 可分享</div>
+    <div>按 <kbd class="bg-red-900 px-1 rounded">Ctrl+F</kbd> 搜索本页任意内容</div>
+  </div>
+</aside>
+
+<!-- 主内容 -->
+<main id="main" class="ml-64 min-h-screen">
+  <div id="topbar" class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-red-200 px-6 py-3 flex items-center justify-between shadow-sm">
+    <div id="crumb" class="text-red-700 font-semibold"><i class="fa fa-home"></i> 首页</div>
+    <div class="flex items-center space-x-3">
+      <a href="https://github.com/muyen/meihua-yishu" target="_blank" class="text-xs text-gray-500 hover:text-red-600"><i class="fa fa-github"></i> 梅花易数算法来源</a>
+    </div>
+  </div>
+
+  <div class="p-6 max-w-5xl mx-auto">
+    <div id="view-home" class="view">
+      <div class="bg-gradient-to-r from-red-600 to-red-800 text-white rounded-2xl p-8 shadow-xl mb-6">
+        <h1 class="text-3xl font-bold mb-2">马原期末 · 通用复习门户</h1>
+        <p class="text-red-100">整合马原通用考点 + 主观题频次预测 + 19 个答题模板 + 36 张易混对比 + 梅花易数(娱乐)。单文件 HTML，离线可用，欢迎转发给同学。</p>
+        <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="bg-white/15 rounded-lg p-3"><div class="text-2xl font-bold" id="stat-day">--</div><div class="text-xs">距考试天数</div></div>
+          <div class="bg-white/15 rounded-lg p-3"><div class="text-2xl font-bold">83</div><div class="text-xs">主观题样本数</div></div>
+          <div class="bg-white/15 rounded-lg p-3"><div class="text-2xl font-bold">19</div><div class="text-xs">主观题模板</div></div>
+          <div class="bg-white/15 rounded-lg p-3"><div class="text-2xl font-bold">36</div><div class="text-xs">易混对比表</div></div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-white p-5 rounded-xl shadow border-l-4 border-red-500">
+          <h3 class="font-bold text-red-700 text-lg mb-2"><i class="fa fa-fire mr-1"></i>考前冲刺优先级（通用建议）</h3>
+          <ol class="text-sm space-y-1 list-decimal list-inside text-gray-700">
+            <li><b>主观题模板 8/17/19</b> ★★★★★（论述题三连压轴 必背）</li>
+            <li>模板 1/2/3/9/10（A 级高频简答 必背）</li>
+            <li>03 易混淆点：主次矛盾 vs 主次方面、c/v 划分、感性 vs 理性</li>
+            <li>剩余价值率 m' 三步法计算</li>
+            <li>01 核心考点 第 1/4 章为重点（哲学 + 政治经济学）</li>
+          </ol>
+        </div>
+        <div class="bg-white p-5 rounded-xl shadow border-l-4 border-orange-500">
+          <h3 class="font-bold text-orange-700 text-lg mb-2"><i class="fa fa-lightbulb-o mr-1"></i>使用建议</h3>
+          <ul class="text-sm space-y-1 list-disc list-inside text-gray-700">
+            <li>左侧菜单可一键直达任意一节</li>
+            <li>"主观题预测"页是按频次抽取的答题优先级</li>
+            <li>"易混冲刺速记"是 36 张对比表(背完它=过半江山)</li>
+            <li>"梅花易数"预测题目为娱乐工具 仅做心理按摩</li>
+            <li>Ctrl+F 全文搜索 / Ctrl+P 直接打印</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-xl shadow mb-6">
+        <h3 class="font-bold text-red-700 text-lg mb-3"><i class="fa fa-map mr-1"></i>章节快速跳转</h3>
+        <div class="grid grid-cols-3 md:grid-cols-4 gap-2 text-sm">
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">导论</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第1章 哲学</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第2章 认识论</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第3章 历史唯物</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第4章 政经</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第5章 垄断</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第6章 社会主义</a>
+          <a href="#" data-jump="core" class="qjump bg-red-50 hover:bg-red-100 p-2 rounded text-center text-red-700">第7章 共产主义</a>
+        </div>
+      </div>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded text-sm">
+        <i class="fa fa-warning text-yellow-700"></i> <b>免责声明：</b>本页面是基于公开复习资料整合的通用复习辅助工具，仅供学习交流。所有内容以教材和教师讲授为准；预测仅供参考，请以官方考试要求为准。
+      </div>
+    </div>
+
+    <div id="view-predict" class="view hidden">
+      <div class="bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-2xl p-6 mb-4">
+        <h2 class="text-2xl font-bold mb-1"><i class="fa fa-bullseye"></i> 主观题预测 · 频次分析</h2>
+        <p class="text-sm text-orange-100">数据源：北交马原题库(40简答+3论述) + 期末复习题(14简答+3论述) + 主观题G(40简答) = 共83道主观题</p>
+      </div>
+      <div class="bg-white rounded-xl shadow p-5 mb-4">
+        <h3 class="font-bold text-lg mb-3 text-red-700"><i class="fa fa-trophy mr-1"></i>论述压轴三件套(S级)</h3>
+        <p class="text-sm text-gray-600 mb-3">⚠ <b>北交马原题库</b> 与 <b>期末复习题</b> 两套资料的 <b>3 道论述题完全相同</b>，高概率重复出题。</p>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="border-2 border-red-500 rounded-lg p-3 bg-red-50">
+            <div class="text-xs text-red-500 font-bold">模板 8</div>
+            <div class="font-bold text-red-800 mt-1">社会存在与社会意识 → 中特先进文化</div>
+            <div class="text-xs text-gray-600 mt-2">论述题 ×2  简答 ×3  <span class="float-right text-red-600">权重 9</span></div>
+          </div>
+          <div class="border-2 border-red-500 rounded-lg p-3 bg-red-50">
+            <div class="text-xs text-red-500 font-bold">模板 17</div>
+            <div class="font-bold text-red-800 mt-1">否定之否定 → 全面小康艰巨性</div>
+            <div class="text-xs text-gray-600 mt-2">论述题 ×2  简答 ×2  <span class="float-right text-red-600">权重 8</span></div>
+          </div>
+          <div class="border-2 border-red-500 rounded-lg p-3 bg-red-50">
+            <div class="text-xs text-red-500 font-bold">模板 19</div>
+            <div class="font-bold text-red-800 mt-1">远大理想 vs 共同理想</div>
+            <div class="text-xs text-gray-600 mt-2">论述题 ×2  简答 ×0  <span class="float-right text-red-600">权重 6</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow p-5">
+        <h3 class="font-bold text-lg mb-3 text-red-700"><i class="fa fa-th mr-1"></i>19 模板频次热力榜</h3>
+        <div id="freqGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm"></div>
+        <div class="mt-4 text-xs text-gray-500 grid grid-cols-4 gap-2">
+          <div><span class="inline-block w-3 h-3 rounded level-S"></span> S级 论述压轴</div>
+          <div><span class="inline-block w-3 h-3 rounded level-A"></span> A级 高频简答</div>
+          <div><span class="inline-block w-3 h-3 rounded level-B"></span> B级 中频简答</div>
+          <div><span class="inline-block w-3 h-3 rounded level-C"></span> C级 低频兜底</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-quickref" class="view hidden">
+      <div class="bg-gradient-to-r from-orange-600 to-yellow-600 text-white rounded-2xl p-6 mb-4">
+        <h2 class="text-2xl font-bold mb-1"><i class="fa fa-bolt"></i> 易混冲刺速记 · 36张对比表</h2>
+        <p class="text-sm text-orange-100">考前 10 分钟看这一页，覆盖全章节核心易混。详细版见左侧"03 易混淆点"</p>
+      </div>
+      <div id="confuseGrid" class="grid md:grid-cols-2 gap-3"></div>
+    </div>
+
+    <div id="view-plan" class="view hidden md-body bg-white p-6 rounded-xl shadow"></div>
+
+    <div id="view-core" class="view hidden md-body bg-white p-6 rounded-xl shadow"></div>
+
+    <div id="view-templates" class="view hidden md-body bg-white p-6 rounded-xl shadow"></div>
+    <div id="view-confuse" class="view hidden md-body bg-white p-6 rounded-xl shadow"></div>
+
+    <div id="view-meihua" class="view hidden">
+      <div class="bg-gradient-to-r from-purple-700 to-indigo-900 text-white rounded-2xl p-6 mb-4">
+        <h2 class="text-2xl font-bold mb-1"><i class="fa fa-yin-yang"></i> 梅花易数 · 占卜娱乐</h2>
+        <p class="text-sm text-purple-100">仅做心理按摩 不代表任何宿命论 也不能确保预测考题</p>
+      </div>
+
+      <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded mb-4 text-sm text-yellow-900">
+        <p class="font-bold mb-1"><i class="fa fa-exclamation-triangle"></i> 作者免责声明（来自 github.com/muyen/meihua-yishu）</p>
+        <ul class="list-disc list-inside space-y-1 text-yellow-800">
+          <li>这是一个<b>决策辅助框架</b>，不是试题预言机</li>
+          <li>历史平均准确率约 50%，与抛硬币相当 —— 仅供反思与冷静</li>
+          <li>认真复习的同学请直接关掉此页（嘿 说你呢别玩了 ToT 再玩就挂科了），回到"主观题预测"</li>
+          <li>哲学上看，本工具属于"客观唯心主义"残余，与马原立场相悖（嘻嘻）；保留仅为提供"娱乐选项"</li>
+          <li>真正决定考试成绩的是 <b>实践</b>（看书+做题）与 <b>认识</b>（背模板）—— 见模板 2</li>
+        </ul>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="font-bold text-lg mb-3 text-purple-700">起卦方式</h3>
+        <div class="flex gap-2 mb-4 flex-wrap">
+          <button id="btnTime" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700"><i class="fa fa-clock-o"></i> 时间起卦</button>
+          <button id="btnRand" class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700"><i class="fa fa-random"></i> 随机三数</button>
+          <button id="btnManual" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700"><i class="fa fa-keyboard-o"></i> 手动输入</button>
+        </div>
+        <div id="manualBox" class="hidden mb-4 grid grid-cols-3 gap-2">
+          <input id="n1" type="number" min="1" max="99" placeholder="数1" class="px-3 py-2 border rounded">
+          <input id="n2" type="number" min="1" max="99" placeholder="数2" class="px-3 py-2 border rounded">
+          <input id="n3" type="number" min="1" max="99" placeholder="数3" class="px-3 py-2 border rounded">
+          <button id="btnGo" class="col-span-3 px-4 py-2 bg-purple-700 text-white rounded">起卦</button>
+        </div>
+
+        <div id="result" class="hidden mt-4 border-t pt-4">
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="bg-purple-50 p-4 rounded text-center">
+              <div class="text-xs text-purple-600 font-bold">本卦 (现状)</div>
+              <div id="benHex" class="my-3 flex flex-col items-center"></div>
+              <div id="benName" class="font-bold text-purple-800 text-lg"></div>
+            </div>
+            <div class="bg-indigo-50 p-4 rounded text-center">
+              <div class="text-xs text-indigo-600 font-bold">互卦 (中段)</div>
+              <div id="huHex" class="my-3 flex flex-col items-center"></div>
+              <div id="huName" class="font-bold text-indigo-800 text-lg"></div>
+            </div>
+            <div class="bg-pink-50 p-4 rounded text-center">
+              <div class="text-xs text-pink-600 font-bold">变卦 (走势)</div>
+              <div id="bianHex" class="my-3 flex flex-col items-center"></div>
+              <div id="bianName" class="font-bold text-pink-800 text-lg"></div>
+            </div>
+          </div>
+          <div id="judgement" class="mt-4 p-4 bg-yellow-50 rounded text-sm"></div>
+          <div class="mt-3 text-xs text-gray-500 italic">⚠ 再次提醒：娱乐用途。卦象是统计学随机数，不会让你的复习量增加哪怕一分。</div>
+        </div>
+      </div>
+
+      <div class="mt-4 bg-white rounded-xl p-5 text-sm text-gray-700">
+        <h3 class="font-bold text-purple-700 mb-2">梅花易数原理简介</h3>
+        <p>梅花易数相传为宋代邵雍所创，以"先天数"为基础：乾1兑2离3震4巽5坎6艮7坤8。给三个数字，分别求模 8 得上卦/下卦，求模 6 得动爻。本卦反映现状，互卦反映过程，变卦反映结果。</p>
+        <p class="mt-2">从马原视角看：占卜本质是 <b>主观唯心主义</b>（把人的心理需求当作事物本质），违背"<b>物质决定意识</b>"原理（见模板 8）。真正能改变考试结果的，只有 <b>实践</b>（看书+做题）。</p>
+      </div>
+    </div>
+
+    <div id="view-about" class="view hidden">
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-2xl font-bold text-red-700 mb-3"><i class="fa fa-info-circle"></i> 关于本页面</h2>
+        <p class="text-gray-700 mb-2">本页面是 <b>马克思主义基本原理</b> 通用复习资料的一体化整合，欢迎所有备考同学使用，目的：</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-3">
+          <li>把通用考点（00 计划 / 02 考点 / 04 模板 / 05 易混）汇总到一个可分享、可离线打开的单文件 HTML</li>
+          <li>对主观题资料里的 83 道主观题做频次分析，给出 19 模板的优先级排序</li>
+          <li>把易混对比、模板提炼成"考前 10 分钟速记"</li>
+          <li>顺手集成一个梅花易数（娱乐 / 反讽）</li>
+        </ul>
+        <p class="text-gray-700 mb-2"><b>数据源</b>：</p>
+        <ul class="list-disc list-inside text-gray-700 space-y-1 mb-3">
+          <li>北交往年卷（主要为选择题）</li>
+          <li>2023 北交主观题题库（40 简答 + 3 论述）</li>
+          <li>《马原》期末复习题（20 单选 + 6 多选 + 4 辨析 + 14 简答 + 3 论述）</li>
+          <li>主观题 G（40 简答）</li>
+          <li>4 份通用复习笔记 md 文件（00 计划（可以不看） / 01 考点 / 02 模板 / 03 易混（必看））</li>
+        </ul>
+        <p class="text-gray-700 mb-2"><b>技术栈</b>：单文件 HTML + Tailwind CDN + Font Awesome + marked.js（markdown 渲染）</p>
+        <p class="text-gray-700 mb-2"><b>梅花易数算法来源</b>：<a href="https://github.com/muyen/meihua-yishu" target="_blank" class="text-red-600 underline">github.com/muyen/meihua-yishu</a></p>
+        <p class="text-gray-500 mt-4 text-xs">生成时间：自动 | 不收集任何数据 | 完全离线 | 可任意转发给同学</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script id="md-data" type="application/json">{"plan": "# 马原复习总计划\n\n* **考试日期**：2026-07-01\n* **开始日期**：2026-06-16（剩 15 天）\n* **目标**：覆盖全部考点 + 真题 7 套 + 主观题模板\n\n## 三阶段安排\n\n### 阶段一：基础梳理（6/16-6/22，7 天）\n\n按章节过知识点，做对应章节习题（有答案版）。\n\n|日期|内容|资料|\n|-|-|-|\n|6/16 周二|导论 + 马克思主义观（专题一）|课件2026/专题一 PPT|\n|6/17 周三|第 1 章 第一节 辩证唯物论|老师画的重点 + 习题1|\n|6/18 周四|第 1 章 第二节 唯物辩证法（三大规律）|老师画的重点 + 习题1|\n|6/19 周五|第 2 章 认识论（实践 + 真理观）|老师画的重点 + 习题2|\n|6/20 周六|第 3 章 历史唯物主义|老师画的重点 + 习题3|\n|6/21 周日|第 4 章 第一节 劳动价值论（七大块）|老师画的重点 + 习题4|\n|6/22 周一|第 4 章 第二节 剩余价值理论 + 计算公式|老师画的重点 + 习题4|\n\n### 阶段二：真题强化（6/23-6/28，6 天）\n\n做完往年卷，错题归类整理。\n\n|日期|内容|\n|-|-|\n|6/23 周二|第 5 章 垄断资本主义（自学 PPT + 题库筛题）|\n|6/24 周三|第 6、7 章 科学社会主义（靠总结 PPT + 题库）|\n|6/25 周四|往年卷 1、2 + 错题分析|\n|6/26 周五|往年卷 3、4 + 错题分析|\n|6/27 周六|往年卷 5、7 + 错题分析|\n|6/28 周日|往年卷 8 + 主观题专项（材料大题）|\n\n### 阶段三：冲刺背诵（6/29-7/1，3 天）\n\n|日期|内容|\n|-|-|\n|6/29 周一|核心考点默写抽查 + 重做错题|\n|6/30 周二|主观题答题模板背诵 + 计算题专项|\n|7/1 周三|考前晨复习：判断题汇总 + 易混淆点|\n\n## 重点章节优先级\n\n1. **第 4 章 政治经济学**（题量最大，含计算题）\n2. **第 1 章 哲学**（多选高频 + 古诗名言结合）\n3. **第 5 章 垄断**（金融资本、五大特征）\n4. **第 2、3 章**（认识论、历史观）\n5. **第 6、7 章**（社会主义，老师未划重点）\n\n## 必背公式 / 易混淆\n\n* 剩余价值率 m' = m/v\n* 年剩余价值量、垄断价格 = 成本 + 平均利润 + 垄断利润\n* 不变资本 vs 可变资本；固定资本 vs 流动资本\n* 三大规律：对立统一（动力）、质量互变（状态）、否定之否定（趋势）\n\n\\---\n\n# 🚨 修订计划 v2（2026-06-27 制订）\n\n> \\\\\\*\\\\\\*背景\\\\\\*\\\\\\*：原阶段一计划严重滞后（6/17、6/19、6/21、6/22、6/23、6/24、6/26 共 7 天跳过/未达预期）。\n> \\\\\\*\\\\\\*当前实际进度\\\\\\*\\\\\\*（截至 6/27 第 4 轮结束）：\n> - ✅ 导论、第 1 章、第 2 章、第 3 章、第 4 章·一（七大块全完）\n> - ⏳ 第 4 章·二（剩余价值理论 + 计算）今晚必须做\n> - ❌ 第 5、6、7 章 + 真题 + 冲刺全未开始\n> - 错题本累计 24 条，多条已过期未复习\n\n## v2 核心策略\n\n1. **第 4/5 章重锤**（题量最大），第 6/7 章速过（老师未划重点）\n2. 真题 7 套 → **压缩到 6 套**（跳过卷 6）\n3. 过期错题集中清算（6/28 晚专项）\n4. 必须保留 6/30 冲刺 + 7/1 晨读\n\n## 4 天攻坚日程（6/27-7/1）\n\n### 6/27（今晚，剩余 2-3 小时）\n\n* 完成第 4 章·二（第 5-7 轮 + 综合加练）\n\n  * 货币转化为资本 + 劳动力商品\n  * 剩余价值生产 + 绝对/相对剩余价值\n  * **m' 计算专项**\n  * 资本积累 + 有机构成\n* 错题入库 + 主观题模板补强\n\n### 6/28（周日，全天高强度，\\~8 小时）\n\n|时段|内容|时长|\n|-|-|-|\n|上午|**第 5 章 垄断**（产生 + 金融资本 + 寡头 + 国家垄断 + 实质特征 + 全球化）+ 即时刷题|3h|\n|下午|**第 6、7 章速过**（PPT 总结 + 题库高频题刷选择）|3h|\n|晚上|**过期错题大清算**（#1-#19 速复习，重点 #3、#7、#11、#12、#20 反复踩坑）|2h|\n\n### 6/29（周一，真题强化日 1，\\~8 小时）\n\n|时段|内容|时长|\n|-|-|-|\n|上午|北交往年卷 1 + 卷 2（做+对答案+错题归类）|3h|\n|下午|北交往年卷 3 + 卷 4|3h|\n|晚上|错题归类 + 弱项突击补讲|2h|\n\n### 6/30（周二，真题强化日 2 + 冲刺，\\~8 小时）\n\n|时段|内容|时长|\n|-|-|-|\n|上午|北交往年卷 5 + 卷 7|3h|\n|下午|北交往年卷 8 + 主观题专项（材料大题）|3h|\n|晚上|**主观题模板背诵**（11 模板）+ **计算题专项**（m'、年剩余价值量、垄断价格）|2h|\n\n### 7/1（周三，考前晨复习，\\~4 小时）\n\n|时段|内容|时长|\n|-|-|-|\n|早|核心考点速过（02 全文 + 05 易混淆全表）|2h|\n|早|错题本最终通关（24 道速复习）|1.5h|\n|早|判断题汇总速过|0.5h|\n\n## v2 砍掉/简化清单\n\n* ❌ 第 6、7 章主观题（仅速过 + 选择题）\n* ❌ 北交卷 6（压缩到 6 套真题）\n* ❌ 模板 6-10 占位单独训练（合并到 6/30 冲刺）\n\n## v2 风险点 + 应急策略\n\n|风险|应急|\n|-|-|\n|真题正确率 < 60%|暂停真题，回到 02/03/05 系统过一遍|\n|6/28 时间不够|砍 6/7 章细节，保第 5 章；砍真题 8 + 卷 7（保 1-5）|\n|状态崩溃 / 突发跳过|7/1 晨保命：仅 03 错题本 + 05 易混淆表 + 必背原句|\n\n## v2 必背公式补充\n\n* **剩余价值率** m' = m/v = 剩余劳动 / 必要劳动 = 剩余劳动时间 / 必要劳动时间\n* **剩余价值量** M = m' × v\n* **年剩余价值率** M' = m' × n（n = 资本年周转次数）\n* **垄断价格** = 成本价格 + 平均利润 + 垄断利润\n* **资本有机构成** = c : v\n* **流通中所需货币量** M = PQ/V\n\n", "core": "# 核心考点梳理\n\n> 边复习边填充，每节复习完后由 Claude 补充对应章节要点。\n\n## 导论：马克思主义观\n\n### 1. 定义（5 个\"是\"）\n马恩创立、后继者发展的科学理论体系：\n- 关于自然/社会/思维规律的学说\n- 关于社会主义代替资本主义、实现共产主义的学说\n- 关于无产阶级与全人类解放的学说\n- 党和国家的指导思想\n- 人民创造美好生活的行动指南\n\n### 2. 三个基本组成部分\n| 部分 | 地位 |\n|---|---|\n| 马克思主义哲学 | 理论基础 |\n| 马克思主义政治经济学 | 理论论证 |\n| **科学社会主义** | **核心 / 理论归宿** |\n\n### 3. 三大思想来源（直接理论来源）\n- 德国古典哲学（黑格尔辩证法 + 费尔巴哈唯物主义）\n- 英国古典政治经济学（劳动价值论）\n- 英法空想社会主义（圣西门、傅立叶、欧文）\n\n### 4. 三大科学发现（自然科学前提）\n细胞学说 / 能量守恒与转化定律 / 达尔文进化论\n\n### 5. 马恩两大伟大发现\n**唯物史观 + 剩余价值学说** —— 标志公开问世：《共产党宣言》（1848）\n\n### 6. 三大工人运动（阶级基础）\n- 法国里昂工人起义（1831、1834）\n- 英国宪章运动（1836-1848）\n- 德国西里西亚纺织工人起义（1844）\n- 意义：无产阶级独立登台 + 缺理论指导失败 → 召唤马克思主义\n\n### 7. 五大鲜明特征 & 最高概括\n科学性 / 人民性 / 实践性 / 发展性 / 革命性\n**最高概括 = \"科学性与革命性的统一\"**\n\n### 8. 最鲜明的政治立场和品格\n**人民性（人民至上）**\n\n### 9. 当代价值\n- 观察当代世界变化的认识工具\n- 引领人类社会进步的科学真理\n- 指引当代中国发展的行动指南\n\n[来源：2026 年春专题一 PPT slide 13-77]\n\n### ⚠ 易混点对比（导论）\n\n**表 1：产生条件 5 重区分**\n| 维度 | 答 |\n|---|---|\n| 经济根源 | 资本主义经济社会的发展（结构性矛盾） |\n| 阶级基础 | 无产阶级反对资产阶级的斗争（三大工人运动） |\n| 思想渊源 | 德国古哲 + 英国古政经 + 英法空想社 |\n| 自然科学前提 | 细胞学说 + 能量守恒 + 进化论 |\n| 直接体现 | 周期性经济危机（不是根源！） |\n\n**表 2：立场体系 4 重区分（必考）**\n| 问法 | 答 | 性质 |\n|---|---|---|\n| 基本立场 | 站在无产阶级和人民大众立场上 | 屁股坐哪 |\n| 最鲜明政治立场 | 致力于实现最广大人民根本利益 | 为谁做事 |\n| 最鲜明品格 | 人民性 | 属性是什么 |\n| 崇高理想 | 共产主义社会 | 奔向哪 |\n> 口诀：**坐 / 做 / 是 / 奔**\n\n**表 3：基本原理 vs 特征**\n| 概念 | 内容 |\n|---|---|\n| 基本原理（三位一体） | 立场 + 观点 + 方法 |\n| 鲜明特征（属性） | 科学性 / 人民性 / 实践性 / 发展性 / 革命性 |\n\n**表 4：组成部分的不同提法**\n| 问法 | 答 |\n|---|---|\n| 三个基本组成部分 | 马哲 / 马政经 / 科社 |\n| 理论核心 / 理论结论 | 科学社会主义 |\n| 理论基础 | 马克思主义哲学 |\n| 理论论证 | 马克思主义政治经济学 |\n\n## 第一章 世界的物质性及发展规律\n\n### 第一节 辩证唯物论\n\n#### 1. 哲学基本问题（恩格斯提出）\n- 何者第一性 → 唯物 vs 唯心\n- 有无同一性（思维能否认识存在）→ 可知论 vs 不可知论\n\n#### 2. 唯物主义三种历史形态\n古代朴素 → 近代形而上学（机械）→ 现代辩证唯物 + 历史唯物\n\n#### 3. 唯心主义两种基本形式\n- **主观唯心**（\"我\"）：心、感觉、意志 → 贝克莱\"存在即被感知\"、王阳明\"心外无物\"\n- **客观唯心**（\"它\"）：理念、绝对精神、上帝、天命 → 柏拉图、黑格尔、\"生死有命富贵在天\"\n\n#### 4. 物质定义（列宁）\n> \"物质是标志客观实在的哲学范畴，不依赖于感觉而存在，为感觉所反映\"\n- **唯一特性 = 客观实在性**\n- 哲学物质 vs 自然科学物质 = **普遍与特殊**关系\n\n#### 5. 运动 + 时间空间\n- 运动是物质的**根本属性**和**存在方式**\n- 时空是物质运动的**存在形式**（时间一维、空间三维）\n- 物质 ↔ 运动**不可分割**\n- 静止是运动的**特殊状态**（绝对运动 + 相对静止）\n\n#### 6. 意识\n- **起源**：自然界长期发展 + **劳动**（决定性因素）\n- **本质**：人脑机能 + 客观世界主观映象\n- **作用**（4 个）：目的性 / 创造性 / 指导实践 / 调控行为\n\n#### 7. 主观能动性 vs 客观规律性（必背）\n- 尊重规律是发挥能动性的**前提**\n- 发挥能动性是认识利用规律的**必要条件**\n- 正确发挥的 4 要素：**实**（实际）+ **律**（规律）+ **物**（物质条件）+ **践**（实践）\n\n#### 8. 世界物质统一性原理\n统一（一元论）+ 统一于物质 + 多样性的统一 → 方法论：一切从实际出发\n\n#### ⚠ 易混点对比（第一节）\n\n**四种\"主义\"识别**\n\n| 命题特征 | 属于 |\n|---|---|\n| 心、感觉、意志 → 本原 | 主观唯心 |\n| 理念、上帝、绝对精神 → 本原 | 客观唯心 |\n| 金木水火土、气 → 本原 | 古代朴素唯物 |\n| 原子 = 世界本原 | 近代形而上学唯物 |\n| 客观实在 + 物质决定意识 + 意识能动 | 辩证唯物 |\n\n**特性 / 属性 / 形式 区分**\n\n| 主语 | 答 |\n|---|---|\n| **物质**的唯一特性 | 客观实在性 |\n| **物质**的根本属性 / 存在方式 | 运动 |\n| 物质运动的存在形式 | 时间与空间 |\n| **马哲**的最高概括 | 科学性与革命性的统一 |\n| **马哲**最显著特征 | 实践性 |\n\n### 第二节 唯物辩证法\n\n#### 1. 总体框架\n- **两大总特征**：联系 + 发展\n- **三大基本规律**：对立统一（核心）/ 质量互变 / 否定之否定\n- **五对范畴**：原因结果 / 必然偶然 / 可能现实 / 内容形式 / 本质现象\n- **口诀**：矛盾管动力，量变管形式，否定管方向\n\n#### 2. 联系特点（4 个）\n**客观性 + 普遍性 + 多样性 + 条件性**\n- 客观性 → 反对生辰八字（主观臆造联系）\n- 条件性 → 一切以时间地点条件为转移\n\n#### 3. 发展实质\n**新事物的产生和旧事物的灭亡**（前进性、上升性运动）\n- 注意区分：运动 > 变化 > 发展（发展只指上升）\n- 新事物必胜：符合规律 + 优越性 + 人民拥护\n\n#### 4. 五对范畴（速记）\n- 原因结果 → \"事出有因\"、\"凡事预则立\"\n- 必然偶然 → \"苹果落地启发牛顿\"、必然通过偶然开辟道路\n- 可能现实 → \"塞翁失马\"、区分现实/抽象/不可能\n- 内容形式 → 内容决定形式\n- 本质现象 → 透过现象看本质；真象 vs 假象（**假象客观，错觉主观**：海市蜃楼=假象，杯弓蛇影=错觉）\n\n#### 5. 对立统一规律（核心 ⭐）\n- **两种基本属性**：同一性（相对，含转化）+ 斗争性（绝对）\n- **内因外因**：内因是根据（第一位），外因是条件（通过内因起作用）\n- **普遍性**（共性）+ **特殊性**（个性）的辩证关系 = 矛盾问题的**精髓**\n- **方法论**：具体问题具体分析 = 马克思主义**活的灵魂**\n- **主要矛盾 vs 矛盾主要方面**（必区分！）：\n  - 主要矛盾：多个矛盾中起决定作用的 → 抓重点、牵牛鼻子\n  - 主要方面：一对矛盾两端中决定事物性质的 → 主流支流、九个指头\n- **两点论 + 重点论**统一\n\n#### 6. 质量互变规律\n- 质 / 量 / 度（度是质量统一的关节点范围）\n- **量变 + 质变 辩证关系**：量是质的准备，质是量的结果，互相渗透\n- **方法论**：重视积累 + 把握时机 + 守度\n- 反对：激变论（拔苗助长）/ 庸俗进化论\n\n#### 7. 否定之否定规律\n- 辩证否定 4 要素：**自我否定 + 联系环节 + 发展环节 + 扬弃**\n- 实质是**扬弃**（取精华去糟粕）\n- 三阶段两次否定：肯定 → 否定 → 否定之否定\n- **波浪式前进 / 螺旋式上升**（前进性 + 曲折性统一）\n- 主观题万能词：**\"扬弃\"**（对待传统/西方文化/马克思主义都用）\n\n#### ⚠ 易混点对比（第二节）\n\n**典型例句库**\n\n| 例句 | 体现 |\n|---|---|\n| 千里之堤溃于蚁穴 / 冰冻三尺非一日之寒 | 量变到质变 |\n| 拔苗助长 | 激变论（错） |\n| 苍蝇不叮无缝的蛋 | 内因为根据 |\n| 一把钥匙开一把锁 / 解剖麻雀 / 因地制宜 | 普特辩证 |\n| 白马非马 | 形而上学割裂普特（错） |\n| 和而不同 | **同一性** |\n| 九个指头与一个指头 / 主流支流 | 主要方面 |\n| 牵牛要牵牛鼻子 / 集中力量办大事 | 主要矛盾 |\n| 海市蜃楼 | 假象（客观） |\n| 杯弓蛇影 | 错觉（主观） |\n| 道路曲折前途光明 | 否定之否定 |\n\n[来源：习题1 + 标准教材，6/18 复习累积]\n\n## 第二章 实践与认识及其发展规律\n\n### 第一节 实践观\n\n#### 1. 实践的定义与三大基本特征\n- 定义：人类**能动地改造世界**的客观物质性活动\n- 三大基本特征：**客观物质性 + 自觉能动性 + 社会历史性**\n\n#### 2. 实践的三大基本形式\n- **物质生产实践**（**最基本**、决定性）\n- **社会政治实践**（变革社会关系、含阶级斗争革命）\n- **科学文化实践**（精神生产）\n\n#### 3. 实践的结构\n主体 + 客体 + 中介（工具、语言符号系统）\n\n#### 4. 实践对认识的决定作用（4 个\"是\"，多选必勾全）\n- 实践是认识的**来源**\n- 实践是认识发展的**动力**\n- 实践是检验认识真理性的**唯一标准**\n- 实践是认识的**目的和归宿**\n\n#### 5. 认识对实践的反作用\n- 正确认识 → 指导实践成功\n- 错误认识 → 引向实践失败\n\n### 第二节 认识发展过程与真理观\n\n#### 1. 认识的两个阶段\n- 感性认识：**感觉 + 知觉 + 表象**（现象、外部、各方面）\n- 理性认识：**概念 + 判断 + 推理**（本质、内部、规律）\n\n#### 2. 两次飞跃\n- 第一次：感性→理性（必要） · 条件：占有材料 + 思维加工\"两去两由\"\n- 第二次：理性→实践（**更重要**） · 条件：理论与实际结合 + 化为群众行动 + 经过中间环节\n\n#### 3. 真理\"三客观一主观\"\n- 内容客观、检验标准客观、反映对象客观\n- 形式主观（概念判断等思维形式）\n\n#### 4. 真理的绝对性与相对性（辩证统一）\n- 绝对真理：无条件、不可推翻\n- 相对真理：有条件、需深化\n- 反对绝对主义（教条主义）+ 相对主义（怀疑主义）\n\n#### 5. 真理与谬误\n- 对立统一，一定条件下相互转化\n- \"失败是成功之母\" = 谬误→真理 典型例\n\n#### 6. 实践标准的绝对性 + 相对性\n- 绝对性（确定性）：唯一标准\n- 相对性（不确定性）：历史条件限制\n- 逻辑证明辅助但不能取代实践\n\n### 第三节 价值观\n\n#### 1. 价值的实质\n**客体对主体需要的满足关系**（关系范畴）\n\n#### 2. 价值四特性\n**客观性 + 主体性 + 社会历史性 + 多维性**\n- ⚠ 主体性 ≠ 主观随意性\n\n#### 3. 价值评价的客观依据\n符合客观规律 + 符合人民群众根本利益\n\n#### 4. 社会主义核心价值观（24 字）\n富强、民主、文明、和谐 / 自由、平等、公正、法治 / 爱国、敬业、诚信、友善\n\n#### 5. 真理与价值的辩证统一\n- 真理体现**合规律性**（求真）\n- 价值体现**合目的性**（求善）\n- 真理是价值实现的基础；价值是真理的归宿\n- 实践应**两个尺度统一**（既合规律又合目的）\n\n#### 6. 认识世界 → 改造世界\n改造世界 = **改造客观世界 + 改造主观世界**（含世界观、人生观、价值观改造）\n\n#### ⚠ 易混点对比（第二章）\n\n**【表 1】实践三大形式的\"三个最\"**\n\n| 最基本 | 物质生产实践 |\n| 变革社会关系 | 社会政治实践 |\n| 精神生产 | 科学文化实践 |\n\n**【表 2】实践对认识的 4 个\"角色\"（多选清单）**\n来源 / 动力 / 唯一标准 / 目的归宿 —— 必勾全\n\n**【表 3】\"唯一\" 字眼陷阱**\n\n| 表述 | 对错 |\n|---|---|\n| 实践是认识的唯一**来源** | ✅ |\n| 实践是认识发展的**唯一动力** | ❌（根本动力，非唯一） |\n| 实践是检验真理的**唯一标准** | ✅ |\n\n**【表 4】名言归类速查**\n\n| 名言 | 对应 |\n|---|---|\n| \"近水知鱼性，近山识鸟音\" | 实践是**来源** |\n| \"纸上得来终觉浅，绝知此事要躬行\" | 实践是**来源** |\n| \"听其言责其用，观其行求其功\" | 实践是检验真理**唯一标准** |\n| \"吃一堑长一智\" / \"失败是成功之母\" | 谬误→真理转化 |\n| \"学而时习之\" | 实践是认识**目的** |\n\n[来源：教材 + 习题2，6/20 复习累积]\n\n## 第三章 人类社会及其发展规律\n\n### 第一节 社会存在与社会意识\n\n#### 1. 唯物史观 vs 唯心史观（划分标准）\n**对\"社会存在与社会意识谁决定谁\"的回答**——只此一条\n\n#### 2. 社会存在 = 物质生活条件\n- 地理环境（必要条件，非决定）\n- 人口因素（必要条件，非决定）\n- **物质生产方式**（**决定力量**）= 生产力 + 生产关系\n\n#### 3. 社会意识的分类\n- 按主体：个人意识 + 群体意识\n- 按层次：社会心理（低级）+ 社会意识形式（高级）\n- 按是否反映经济基础：\n  - **意识形态**（**有阶级性**）：政治法律思想 / 道德 / 艺术 / 宗教 / 哲学\n  - **非意识形态**（**无阶级性**）：自然科学 / 语言学 / 形式逻辑\n\n#### 4. 社会存在决定社会意识\n决定其产生 + 内容 + 变化发展\n\n#### 5. 社会意识的相对独立性（5 表现，多选必勾全）\n**不平衡 + 内部相互影响 + 历史继承性 + 反作用 + 内在规律**\n\n#### 6. 社会意识的能动反作用\n- 先进意识促进；落后意识阻碍\n- ⚠ 反作用 ≠ 决定作用\n\n### 第二节 社会基本矛盾（两对核心矛盾）⭐\n\n#### 1. 生产力三要素\n- **劳动者**（**最活跃**、起主导作用）\n- **劳动资料**（**标志生产力发展水平**，特别是工具）\n- 劳动对象\n- + **科学技术**（渗透性要素 = **第一生产力**）\n\n#### 2. 生产关系三要素\n- **生产资料所有制**（**决定**生产关系性质）\n- 人们在生产中的地位和相互关系\n- 产品分配方式\n\n#### 3. 生产力↔生产关系（基本规律 1）\n生产力决定（产生 + 性质 + 变化）+ 生产关系反作用（适合促进/不适合阻碍）\n**规律**：生产关系一定要适合生产力状况\n\n#### 4. 经济基础与上层建筑\n- **经济基础** = **占统治地位的生产关系总和**\n- **政治上层建筑**：国家 / 法律 / 军队 / 警察 / 监狱 / 政党 / 政治制度\n- **思想上层建筑（意识形态）**：政治法律思想 / 道德 / 艺术 / 宗教 / 哲学\n- **核心** = 国家政权\n\n#### 5. 经济基础↔上层建筑（基本规律 2）\n经济基础决定（产生 + 性质 + 变化）+ 上层建筑反作用\n**规律**：上层建筑一定要适合经济基础状况\n\n#### 6. 社会基本矛盾（两对）\n**生产力↔生产关系 + 经济基础↔上层建筑**\n- 生产力是最终决定力量\n- 两对矛盾是社会发展的**根本动力**\n\n### 第三节 阶级 / 革命 / 改革 / 群众观\n\n#### 1. 阶级\n- 实质 = **经济范畴**（不是政治、思想范畴）\n- 划分标准 = 对生产资料的占有关系\n\n#### 2. 动力体系（全家桶）\n\n| 称谓 | 对应 |\n|---|---|\n| 社会发展**根本**动力 | 社会基本矛盾 |\n| 阶级社会**直接**动力 | 阶级斗争 |\n| 社会形态更替**决定**力量 | 革命 |\n| 同一社会形态**直接**动力 | 改革 |\n| **重要**推动力 | 科学技术（第一生产力） |\n| 历史**创造者** | 人民群众 |\n\n#### 3. 社会革命\n- 是阶级斗争的**最高形式**\n- **根本问题 = 国家政权问题**（列宁论断）\n- 根源 = 社会基本矛盾激化\n- 作用 = 解放和发展生产力\n\n#### 4. 社会改革\n- 同一社会形态内自我调整完善（不改根本制度）\n- 中国改革开放 = **社会主义制度的自我完善和发展**\n\n#### 5. 人民群众的历史作用\n- 物质财富的创造者\n- 精神财富的创造者\n- 社会变革的决定力量\n- ⚠ 人民群众主体 = **劳动群众**\n\n#### 6. 群众观点（4 条）+ 群众路线\n- 群众观点：① 一切为了群众 ② 一切依靠群众 ③ 向群众学习 ④ 对党和人民负责相一致\n- **群众路线**：**从群众中来，到群众中去**（党的根本工作路线）\n- **党的根本宗旨**：**全心全意为人民服务**\n\n#### 7. 杰出人物\n- 可加速或延缓历史进程\n- **不决定**历史方向（不是历史创造者）\n\n#### ⚠ 易混点对比（第三章）\n\n**【表 1】\"决定\"vs\"构成\"陷阱**\n\n| 项 | 三要素（构成） | 决定…性质的项 |\n|---|---|---|\n| 生产关系 | 所有制 + 地位 + 分配 | **生产资料所有制** |\n\n**【表 2】\"政治上层建筑\"识别口诀**\n**国法军警监党制** → 强制机器（看得见摸得着）\n\n**【表 3】\"根本/直接/最终\"动力陷阱**\n\n| 错误表述 | 正确 |\n|---|---|\n| 阶级斗争是**社会发展**的**根本**动力 ❌ | 阶级斗争是**阶级社会**发展的**直接**动力 |\n| 阶级斗争是**一切社会**的根本动力 ❌ | 社会基本矛盾是社会发展的根本动力 |\n\n**【表 4】社会基本矛盾 vs 主要矛盾**\n\n| 基本矛盾 | 贯穿一切社会的根本矛盾（两对）|\n| 主要矛盾 | 阶段性、变化（如新时代\"不平衡不充分\"矛盾） |\n\n**【表 5】\"相对独立性\"陷阱**\n看到\"同步\"\"一致\"\"完全决定\"\"完全独立\"——与\"相对独立性\"题永远不选\n\n[来源：教材 + 习题3，6/20 复习累积]\n\n## 第四章 资本主义的本质及规律\n\n### 第一节 商品经济与劳动价值论（七大块）\n\n#### ① 商品经济产生和存在的两个历史条件\n- **前提 / 一般条件**：社会分工\n- **决定性条件 / 直接原因**：生产资料和劳动产品属于不同的所有者\n- ⚠ 单选高频陷阱：问\"决定性条件\"选社会分工 = 错\n\n#### ② 商品二因素\n- **商品三要素**：用来交换 + 满足需要 + 劳动产品（缺一不可）\n  - 自家种自家吃的玉米：缺\"交换\" ❌\n  - 阳光空气：缺\"劳动产品\" ❌\n  - 朋友赠送的礼物：缺\"交换\" ❌\n- **使用价值**：商品的有用性 —— **自然属性**（人与自然关系）\n- **价值**：凝结的无差别一般人类劳动 —— **社会属性**⭐（人与人经济关系，商品本质属性）\n- **交换价值**：一种使用价值同另一种使用价值相交换的关系或比例\n\n#### ③ 三者关系（4 个关键命题）\n1. 价值是交换价值的**基础 / 内容**\n2. 交换价值是价值的**表现形式**\n3. 使用价值是交换价值的**物质承担者**\n4. 使用价值是价值的**物质承担者** —— 没有使用价值就一定没有价值 ⭐（多选漏选高频点）\n\n### ⚠ 易混点对比（第 1 轮）\n\n**对比表 4-1-1：商品经济产生条件**\n\n| 条件 | 内容 | 关键词 |\n|---|---|---|\n| 前提 | 社会分工 | \"前提\"、\"基础\" |\n| **决定性条件** | 不同所有制 | \"决定性\"、\"直接原因\"、\"根本原因\" |\n\n**对比表 4-1-2：使用价值 / 价值 / 交换价值**\n\n| 概念 | 属性 | 反映关系 |\n|---|---|---|\n| 使用价值 | 自然属性 | 人与自然 |\n| **价值** | **社会属性 ⭐** | 人与人 |\n| 交换价值 | 价值的表现形式 | 商品间数量关系 |\n\n**对比表 4-1-3：商品本质问法变体**\n\n| 问法 | 答案 |\n|---|---|\n| 商品的自然属性 | 使用价值 |\n| 商品的社会属性 / 本质属性 | **价值** |\n| 商品最本质的因素 | **价值** |\n| 价值的源泉 | **抽象劳动**（不是使用价值！） |\n| 价值的物质承担者 | 使用价值 |\n\n#### ③ 劳动二重性（马克思的伟大发现 / 理解政经的枢纽）\n\n| 劳动 | 创造 | 反映 | 属性 |\n|---|---|---|---|\n| 具体劳动 | **使用价值** | 人与自然 | 自然属性 |\n| **抽象劳动** | **价值** ⭐ | 人与人 | 社会属性 |\n\n- 一句话记忆：**具体造用，抽象造值**\n- 不是两次劳动，是同一劳动过程**不可分割的两个方面**\n- 抽象劳动是**价值的唯一源泉**\n- 与商品二因素的对应是政经的\"钥匙\"\n\n#### ④ 商品价值量\n\n**价值量 = 社会必要劳动时间 / 单位商品**\n\n- **社会必要劳动时间**：现有社会**正常**生产条件 + 社会**平均**劳动熟练程度 + 社会**平均**劳动强度\n- 三关键词：**正常 + 平均熟练 + 平均强度**\n- 不是个别劳动时间！\n\n**劳动生产率 vs 价值量（必考反比）**\n\n| 类型 | 单位价值量 | 同时间总价值 | 使用价值量 |\n|---|---|---|---|\n| **社会**劳动生产率↑ | **↓** | 不变 | ↑ |\n| **个别**劳动生产率↑ | **不变** | ↑（赚超额利润）| ↑ |\n| 劳动强度↑ | 不变 | ↑ | ↑ |\n\n**复杂劳动 = 自乘或多倍的简单劳动**\n\n### ⚠ 易混点对比（第 2 轮）\n\n**对比表 4-2-1：具体劳动 vs 抽象劳动**\n\n| 维度 | 具体 | 抽象 |\n|---|---|---|\n| 创造 | 使用价值 | **价值** ⭐ |\n| 反映 | 人与自然 | 人与人 |\n| 价值源泉 | ❌ | ✅ |\n\n> 高频陷阱：\"具体劳动是价值源泉\" ❌，\"抽象劳动创造使用价值\" ❌\n\n**对比表 4-2-2：个别 vs 社会 劳动时间 / 生产率**\n\n| 个别>社会 | 亏 |\n| 个别<社会 | 赚超额利润 |\n| 社会生产率↑ | 单位价值量↓（反比） |\n| 个别生产率↑ | 单位价值量不变 |\n\n#### ⑤ 价值形式与货币\n\n**价值形式 4 阶段**（口诀：简扩一货）\n\n| 阶段 | 形式 | 特征 |\n|---|---|---|\n| ① 简单/偶然 | 1 羊 = 2 斧 | 单一商品偶然交换 |\n| ② 总和/扩大 | 1 羊 = 多种商品 | 系列商品交换 |\n| ③ 一般 | 多商品 = 一般等价物（不固定） | 共同等价物出现，但不固定 |\n| ④ 货币 | 多商品 = 金/银（固定）| 一般等价物固定到金银 |\n\n> 货币 vs 一般等价物的关键区别：**是否固定**\n\n**货币本质**：固定充当一般等价物的商品（关键词：固定 + 一般等价物 + 商品）\n\n**货币五大职能**\n\n| 职能 | 货币状态 | 时间 | 谁能执行 |\n|---|---|---|---|\n| ① 价值尺度 | **观念** | — | 货币/纸币 |\n| ② 流通手段 | 实在 | **即时** | 货币/纸币 |\n| ③ 贮藏手段 | 实在 | — | **仅足值金属** |\n| ④ 支付手段 | 实在 | **延时** | 货币/纸币 |\n| ⑤ 世界货币 | 实在 | — | 通常仅金银 |\n\n> 最基本两职能 = **价值尺度 + 流通手段**\n> 价格 = 价值的货币表现\n\n**流通中所需货币量公式（必考）**\n\n$$M = \\frac{PQ}{V}$$\n\n- 纸币 > 所需量 → 通货膨胀\n- 纸币 < 所需量 → 通货紧缩\n- 纸币本身**无价值**，是货币符号；不能执行贮藏、世界货币\n\n### ⚠ 易混点对比（第 3 轮）\n\n**对比表 4-3-1：流通手段 vs 支付手段**（最易混 ⚠）\n\n| 场景 | 职能 |\n|---|---|\n| 现金买菜 | 流通手段（即时） |\n| 信用卡刷卡（先消费后还） | **支付手段** |\n| 还贷款 / 缴税 / 付工资 / 付房租 | 支付手段 |\n\n> 判定：钱货是否同时？**同时=流通，分离=支付**\n\n**对比表 4-3-2：货币 vs 纸币**\n\n| 概念 | 是否商品 | 是否有价值 | 能贮藏吗 |\n|---|---|---|---|\n| 货币（金银） | ✓ | ✓ | ✓ |\n| 纸币 | ❌（符号） | ❌ | ❌ |\n\n#### ⑥ 价值规律（核心规律）\n\n**内容**：价值量由社会必要劳动时间决定\n**要求**：等价交换\n**表现形式**：价格围绕价值上下波动（受供求影响）\n\n> 关键 ⚠：\n> - 价值是价格的**形成基础 / 根本决定因素**\n> - 价格的本质 = 价值的**货币表现**\n> - 供求是价格波动的**直接原因**，价值才是**根本原因**\n> - 长期看价格总额 = 价值总额\n\n**三大积极作用**（\"调刺调\"）\n\n| 作用 | 机制 |\n|---|---|\n| 调节资源分配 | 价格信号引导生产资料/劳动力流向 |\n| 刺激生产力 | 个别价值<社会价值 → 超额利润 → 推动技改 |\n| 调节收入分配 | 等价交换 → 按贡献分配 |\n\n**三大消极作用**（\"浪阻分\"）\n\n| 作用 | 表现 |\n|---|---|\n| 浪费资源 | 盲目投资、重复生产 |\n| 阻碍技术进步 | 保密、专利垄断 |\n| 两极分化 | 优胜劣汰、贫富分化 |\n\n#### ⑦ 以私有制为基础的商品经济基本矛盾\n\n**私人劳动 vs 社会劳动**（⭐ 主观题考点）\n\n**为什么是基本矛盾**（三大理由）：\n1. 决定**商品经济的本质及发展过程**\n2. 是**其他一切矛盾的基础**（使用/价值、具体/抽象劳动）\n3. 决定**商品生产者的命运**\n\n**解决方式**：商品成功交换 → 私人劳动转化为社会劳动\n\n### ⚠ 易混点对比（第 4 轮）\n\n**对比表 4-4-1：价格波动根本原因 vs 直接原因**\n\n| 项 | 答案 |\n|---|---|\n| 价格形成基础 / 根本决定因素 | **价值** ⭐ |\n| 价格波动直接原因 | 供求关系 |\n| 价格本质 | 价值的货币表现 |\n\n> 陷阱：\"价格波动的根本原因是供求关系\" ❌ 颠倒了\n\n**对比表 4-4-2：价值规律作用 积极 vs 消极**\n\n| 性质 | 三项 |\n|---|---|\n| 积极（调刺调） | 调节资源 / 刺激生产力 / 调节收入 |\n| 消极（浪阻分） | 浪费 / 阻碍技术 / 两极分化 |\n\n**对比表 4-4-3：商品经济 vs 资本主义 两种基本矛盾**\n\n| 阶段 | 基本矛盾 |\n|---|---|\n| 简单商品经济（私有制基础） | **私人劳动 vs 社会劳动** |\n| 资本主义经济 | 生产社会化 vs 私人占有制 |\n\n### 第二节 剩余价值理论\n\n#### ① 资本流通 vs 商品流通\n\n| 公式 | 简式 | 目的 | 货币角色 |\n|---|---|---|---|\n| 商品流通 | W—G—W | 使用价值 | 媒介 |\n| **资本流通** | G—W—**G'** | **剩余价值** | **资本** |\n\n- G' = G + ΔG（ΔG = m，剩余价值）\n- 资本本质：能带来剩余价值的**价值** = **社会生产关系**（不是货币、不是机器、不是物）\n\n#### ② 货币转化为资本的关键：劳动力成为商品\n\n**劳动力成为商品的两个条件**（必背）：\n1. 劳动者**人身自由**（自由支配劳动力）\n2. 劳动者**一无所有**（除劳动力外丧失生产资料/生活资料）\n\n> 历史前提：资本主义原始积累\n\n#### ③ 劳动力商品的特殊性\n\n| 维度 | 内容 | 特殊性 |\n|---|---|---|\n| 价值 | 生活资料价值（劳动者 + 子女 + 教育培训）| 含**历史和道德因素** |\n| **使用价值** | **劳动** | ⭐**能创造大于自身价值的新价值**（即剩余价值 m） |\n\n> 这是揭开资本主义剥削秘密的钥匙\n> 劳动力的使用价值 ≠ 一般商品的使用价值\n\n#### ④ 劳动 vs 劳动力（必考易混）\n\n| 概念 | 含义 | 是否商品 |\n|---|---|---|\n| 劳动力 | 人的体力 + 智力总和 | ✅ |\n| 劳动 | 劳动力的使用（消费过程）| ❌ |\n\n> 工人出卖的是**劳动力**，不是劳动\n> 工资 = 劳动力价值/价格，不是劳动价值/价格\n\n### ⚠ 易混点对比（第 5 轮）\n\n**对比表 4-5-1：货币 vs 资本**\n\n| 维度 | 货币 | 资本 |\n|---|---|---|\n| 公式中位置 | W—G—W 的 G | G—W—G' 的 G |\n| 本质 | 交换媒介 | **能带来剩余价值的价值 / 社会生产关系** |\n\n> 陷阱：\n> - \"资本就是货币\" ❌\n> - \"资本是物（机器/厂房）\" ❌\n\n**对比表 4-5-2：劳动力价值 vs 劳动力使用价值**\n\n| 维度 | 价值 | 使用价值 |\n|---|---|---|\n| 内容 | 生活资料价值（v 部分） | **劳动**（创造 v+m） |\n| 实现时间 | 雇佣前（资本家支付工资） | 雇佣后（劳动过程中） |\n| 特殊性 | 含历史道德因素 | **创造大于自身价值的新价值** ⭐ |\n\n#### ⑤ 资本主义生产过程二重性\n\n资本主义生产过程 = **劳动过程**（创造使用价值）+ **价值增殖过程**（创造价值+m）\n\n> 价值形成 → 价值增殖的分界：**必要劳动时间**\n\n#### ⑥ 不变资本 c vs 可变资本 v（按是否创造 m 划分）\n\n| 资本 | 形式 | 价值变化 | 创造 m？ |\n|---|---|---|---|\n| **不变资本 c** | 生产资料 | **转移** | ❌ |\n| **可变资本 v** | 劳动力（工资）| **再生产+增殖** | ✅ |\n\n**商品价值构成**：**W = c + v + m**\n- c = 旧价值（转移）\n- **新价值 = v + m**（活劳动创造）\n\n**两种资本分类不要混 ⚠**\n\n| 划分依据 | 分类 |\n|---|---|\n| 是否创造 m | c / v |\n| 价值转移方式 | 固定 / 流动 |\n\n> 工资 = v + **流动**资本；机器 = c + **固定**资本；原料 = c + **流动**资本\n\n#### ⑦ 剩余价值率 m'（必考计算 ⭐⭐⭐）\n\n$$m' = \\frac{m}{v} = \\frac{剩余劳动}{必要劳动} = \\frac{剩余劳动时间}{必要劳动时间}$$\n\n- 反映**剥削程度**\n- **M = m' × v**（剩余价值量）\n- **解题三步**：① 拆 c/v ② 用\"新价值=v+m\"或\"W=c+v+m\"反推 m ③ 套公式\n\n#### ⑧ 绝对/相对/超额剩余价值\n\n| 类型 | 手段 | 谁得 | 持久 |\n|---|---|---|---|\n| 绝对剩余价值 | 延长工作日 / 强度↑ | 所有 | ✓ |\n| 相对剩余价值 | 社会生产率↑ → 必要时间↓ | 所有 | ✓ |\n| **超额剩余价值** | 个别企业生产率高于社会平均 | **个别** | **暂时** |\n\n> 追逐超额剩余价值 → 推动全社会相对剩余价值生产\n\n#### ⑨ 资本主义工资本质\n工资在**表面**上是\"劳动的价格\"，**本质**上是**劳动力价值/价格的转化形式**\n→ 掩盖了剥削关系\n\n#### ⑩ 资本积累\n\n- **资本积累 = 剩余价值的资本化**（扩大再生产的源泉）\n- 影响资本积累量的 4 因素：m' / 社会生产率 / 所用-所费差额 / 预付资本量\n- **资本主义积累一般规律**：一极财富积累 ↔ 另一极贫困失业积累\n\n#### ⑪ 资本有机构成（必考）\n\n| 概念 | 含义 |\n|---|---|\n| 技术构成 | 生产资料 : 劳动力（物质量）|\n| 价值构成 | c : v（价值） |\n| **有机构成** | **由技术构成决定**并反映技术构成的**价值构成** |\n\n> 趋势：随技术进步，**c 比例↑ v 比例↓**\n\n#### ⑫ 相对过剩人口\n\n- **资本主义生产方式必然产物**（不是绝对人口过剩 / 不是马尔萨斯的人口论）\n- 资本调用的\"劳动力蓄水池\"\n- 三种形式：流动 / 潜伏 / 停滞\n\n#### ⑬ 资本主义基本矛盾（⭐⭐⭐ 必考）\n\n**生产社会化 vs 资本主义私人占有制**\n\n两大表现：\n1. 个别企业**有组织** vs 社会生产**无政府**\n2. 生产**无限增长** vs 消费**有限**\n\n#### ⑭ 资本主义经济危机\n\n| 维度 | 内容 |\n|---|---|\n| 实质 | **生产相对过剩** |\n| 根源 | **资本主义基本矛盾** |\n| 4 阶段周期 | 危机 → 萧条 → 复苏 → 高涨 |\n| 危机可能性源于 | 货币的**支付手段**职能 |\n\n> 区分两个\"根源\"：\n> - 马克思主义产生的**经济根源** = 资本主义经济社会的发展\n> - 资本主义**经济危机的根源** = 资本主义基本矛盾\n\n## 第五章 资本主义的发展及其趋势（垄断）\n\n### 一、垄断的产生与形成（第 1 轮）\n\n#### 1. 自由竞争→垄断\n- **必然性链条**：生产社会化↑ → 生产集中 → 资本集中 → **垄断**\n- **根本原因**：生产集中**发展到一定程度**必然产生垄断\n- 时间：19 世纪末 20 世纪初\n\n#### 2. 垄断的含义\n- **少数大资本**联合 → 对一个或几个部门商品的**生产/销售/价格**实行**操纵和控制** → 获取**高额垄断利润**\n- 三要素：少数大资本 + 联合（独占）+ 操纵价格/产量\n\n#### 3. 垄断形成的具体途径\n1. 大企业自愿联合，组成垄断同盟\n2. 激烈竞争中大企业兼并/吞并中小企业\n3. 银行资本与工业资本相互融合 → 金融资本\n\n#### 4. 垄断组织 5 种形式（低→高，独立性递减）\n| 形式 | 联合内容 | 成员独立性 |\n|---|---|---|\n| 短期价格协定 | 仅价格 | 完全保留 |\n| 卡特尔 | 价格/产量/市场 | 保留生产+销售独立 |\n| **辛迪加** | 统一销售 | 失商业独立，留生产独立 |\n| **托拉斯** | 生产+销售+财务 | **完全丧失独立** |\n| 康采恩 | 跨部门联合 | 法律独立，经济服从 |\n\n#### 5. 垄断利润\n- **根本来源**：工人创造的剩余价值（**m 的转化**，不创造新价值）\n- 其他来源：① 其他劳动者（小生产者、农民）部分价值 ② 国内外被剥削人民价值 ③ 再分配转移的 m\n\n#### 6. 垄断价格（必考公式）\n- **垄断价格 = 成本价格 + 平均利润 + 垄断利润**\n- **垄断高价**：出售商品时（高于价值）\n- **垄断低价**：购买原料时（低于价值）\n- ⚠ **没否定**价值规律，只是作用形式的改变；社会总价格 = 社会总价值\n\n#### 7. 垄断与竞争并存\n- 垄断**没消灭**竞争，反使更激烈\n- 原因：① 高利润吸引非垄断企业 ② 垄断组织间竞争 ③ 内部竞争 ④ 与中小企业竞争\n\n#### ⚠ 易混点对比（第 1 轮）\n- 见 `05_易混淆点.md` 表 5.1.1~5.1.4\n\n---\n\n### 二、金融资本与金融寡头（第 2 轮）\n\n#### 1. 银行职能演变\n- 自由竞争期：**信用中介**（借贷）\n- 垄断期：**万能的垄断者**（主宰货币资本+生产资料）\n\n#### 2. 金融资本的形成（必背定义 ⭐）\n- **金融资本 = 工业垄断资本与银行垄断资本融合或混合生长形成的新型资本**\n- 关键词：\"融合\"或\"混合生长\"，**不是简单相加**\n- 主体：工业垄断资本 + 银行垄断资本（**不是商业资本**）\n\n#### 3. 融合方式（多选 3 项 必背）\n1. **资本参与制**（持股控股层层渗透，最主要）\n2. **个人联合**（交叉任职）\n3. **共同业务**（联合放贷/投资）\n\n#### 4. 金融寡头\n- **定义**：操纵国民经济命脉、控制国家政权的少数垄断资本家或财团\n- 金融资本 vs 金融寡头：**资本是物，寡头是人**（人格化代表）\n\n#### 5. 金融寡头统治方式（必背 ⭐）\n\n| 领域 | 方式 |\n|---|---|\n| **经济领域** | **参与制**（持股控股层层控制） |\n| **政治领域** | **个人联合**（交叉任职政府） |\n\n> ⚠ 错题 #32：经济↔政治 **反着选必错**\n\n#### 6. 金融资本的实质\n- 不是创造价值，而是**控制和支配**经济命脉\n- 是垄断资本主义的**核心和经济基础**\n\n#### ⚠ 易混点对比（第 2 轮）\n- 见 `05_易混淆点.md` 表 5.2.1~5.2.4\n\n---\n\n### 三、国家垄断资本主义（第 3 轮）\n\n#### 1. 定义（必背）\n- **国家垄断资本主义 = 国家政权与私人垄断资本融合在一起的垄断资本主义**\n- **不是国有化**，**不是国家代替资本家**\n\n#### 2. 产生的根本原因\n- **资本主义基本矛盾**进一步深化（生产社会化 vs 私有制）\n- 直接诱因：1929-1933 大危机、二战凯恩斯主义、科技革命\n\n#### 3. 4 种主要形式（多选必全勾 ⭐）\n1. 国家所有并直接经营的企业（国有企业）\n2. 国家与私人共有、合营企业\n3. 国家参与、控制、调节私人垄断企业的再生产\n4. 国家宏观调节 + 微观规制（财政/货币/产业/收入/对外）\n\n#### 4. 国家干预手段\n- 财政政策 / 货币政策 / 产业政策 / 收入分配政策 / 对外经济政策\n\n#### 5. 双重作用\n- **积极**：缓和矛盾，有利生产力发展，资源调配优化\n- **消极**：没改变私有制本质；没解决基本矛盾；工人受**双重剥削**\n\n#### 6. 本质：四个\"没有\"（主观题必写 ⭐）\n- ❌ 没有改变资本主义**私有制**\n- ❌ 没有改变资本主义**基本矛盾**\n- ❌ 没有改变剥削工人**剩余价值的本质**\n- ❌ 没有自动**过渡到社会主义**\n\n#### 7. 国家垄断资本主义 ≠ 社会主义\n- 列宁评价：\"**走向社会主义的入口**\" — 但**本身仍是资本主义**\n- 是私人垄断利用国家机器为自己服务\n\n#### ⚠ 易混点对比（第 3 轮）\n- 见 `05_易混淆点.md` 表 5.3.1~5.3.4\n\n---\n\n### 四、垄断资本主义五大经济特征（列宁）⭐⭐⭐ 重中之重\n\n> 列宁《帝国主义是资本主义的最高阶段》\n\n#### 1. 五大特征（必背口诀：\"垄金资国领\"）\n\n| 序号 | 特征 | 关键词 |\n|---|---|---|\n| 一 | 生产和资本的集中 → **垄断** | 集中→垄断 |\n| 二 | 银行垄断 + 工业垄断融合 → **金融资本 + 金融寡头** | 融合→金融资本 |\n| 三 | **资本输出**取得特别重要意义 | 输出资本而非商品 |\n| 四 | **国际垄断同盟**经济瓜分世界 | 经济瓜分 |\n| 五 | **最大资本主义大国**领土瓜分完毕 | 领土瓜分 |\n\n#### 2. 五大特征关系：因果递进链\n- 一 → 二 → 三 → 四 → 五\n- 垄断（一）是**基础和核心**，其余 4 个由垄断派生\n\n#### 3. 资本输出（特征三深化）\n\n**vs 商品输出**：\n\n| 维度 | 商品输出 | 资本输出 |\n|---|---|---|\n| 时代 | 自由竞争 | 垄断 |\n| 输出物 | 商品 | 货币+生产资料 |\n| 目的 | 贸易差价 | **攫取高额垄断利润+控制他国** |\n\n**两套分类**（错题 #33）：\n\n| 标准 | 形式 |\n|---|---|\n| 按用途 | 借贷资本输出 + 生产资本输出 |\n| 按主体 | 国家资本输出 + 私人资本输出 |\n\n#### 4. 国际垄断同盟（特征四）\n- 形式：国际卡特尔、跨国公司、国际经济组织\n- 性质：和平瓜分，矛盾激化时诉诸战争\n\n#### 5. 领土瓜分（特征五）\n- 19 世纪末-一战前列强瓜分完毕\n- 经济发展**不平衡** → 后起帝国要求**重新瓜分** → 一战二战\n- 列宁结论：**帝国主义就是战争**\n\n#### 6. 帝国主义实质（三性 必背）\n- **垄断性**（根本）\n- **寄生性 / 腐朽性**（食利者、阻碍技术、政治反动）\n- **过渡性 / 垂死性**（向社会主义过渡）\n\n#### ⚠ 易混点对比（第 4 轮）\n- 见 `05_易混淆点.md` 表 5.4.1~5.4.4\n\n---\n\n### 五、经济全球化 + 当代新变化 + 历史趋势（第 5 轮）\n\n#### 1. 经济全球化内涵\n- 经济要素全球流动、配置、相互依存的过程\n- **实质：资本的全球扩张**（垄断资本主导）\n- 是**资本输出的当代深化和扩展**\n\n#### 2. 全球化动因（多选）\n1. **科学技术进步及生产力发展**（**根本动力**）\n2. 跨国公司的发展（主要载体）\n3. 各国经济体制转型变革\n4. 国际经济组织（WTO/IMF/世界银行）推动\n\n#### 3. 全球化 5 大表现\n- 生产全球化 / 贸易全球化 / **金融全球化** / 资本全球化 / 企业经营全球化\n\n#### 4. 全球化双重影响\n\n| 积极 | 消极 |\n|---|---|\n| 资源全球优化配置 | 南北差距扩大 |\n| 推动生产力发展 | **金融风险全球化** |\n| 加速技术文化传播 | 国家**主权和安全**受冲击 |\n| 国际分工深化 | 旧国际经济秩序**未根本改变** |\n\n#### 5. 当代资本主义 5 大新变化\n1. **生产资料所有制**：法人所有制、机构投资者\n2. **劳资关系和分配关系**：工人持股、福利国家\n3. **社会阶级阶层结构**：中产扩大、新工人阶级\n4. **经济调节机制和危机形态**：国家干预常态化、金融型危机\n5. **政治制度**：政党更替、利益集团政治\n\n#### 6. 新变化的动力 4 条（错题 #34）\n\n| 类型 | 动力 |\n|---|---|\n| **内因** | 科技革命+生产力发展（根本动因） + 资本主义内在矛盾自我调整 |\n| **外因** | **工人阶级长期斗争** + **社会主义国家影响和示范** |\n\n#### 7. 新变化实质：三个\"没有\"（主观题必写 ⭐）\n- ❌ 没改变资本主义**私有制基础**\n- ❌ 没改变资本主义**剥削本质**\n- ❌ 没改变资本主义**基本矛盾**\n- 是**资本主义生产关系的局部调整**，**自我调整以延缓灭亡**\n\n#### 8. 资本主义历史地位与必然趋势\n- 资本主义必然为社会主义所代替（历史必然）\n- 漫长的历史过程\n\n**两个必然 + 两个绝不会**（必背 ⭐⭐）：\n\n| 命题 | 内容 |\n|---|---|\n| **两个必然** | 资本主义必然灭亡，社会主义必然胜利（总趋势） |\n| **两个绝不会** | ① 一种社会形态在容纳全部生产力**之前**绝不会灭亡 ② 新的更高生产关系在物质条件**于旧社会胎胞里成熟以前**绝不会出现（长期性） |\n\n> 二者**辩证统一**，主观题必须**两个都写**\n\n#### ⚠ 易混点对比（第 5 轮）\n- 见 `05_易混淆点.md` 表 5.5.1~5.5.4\n\n---\n\n### 第 5 章必背公式与常考陷阱总览\n\n- **垄断价格** = 成本价格 + 平均利润 + 垄断利润\n- **金融资本** = 工业垄断资本 + 银行垄断资本（融合/混合生长）\n- **五大特征口诀**：\"垄金资国领\"\n- **国家垄断\"四个没有\"**（私有制 / 基本矛盾 / 剥削本质 / 自动过渡）\n- **新变化\"三个没有\"**（私有制 / 剥削本质 / 基本矛盾）\n- **帝国主义三性**：垄断性 + 寄生性 + 过渡性\n- **两个必然 + 两个绝不会**（辩证统一）\n\n## 第六章 社会主义的发展及其规律\n\n### 一、社会主义五百年六阶段（必背框架 ⭐）\n\n| 阶段 | 时间 | 标志 |\n|---|---|---|\n| ① 空想社会主义 | 16-19 世纪初 | 莫尔《乌托邦》→ 圣西门/傅立叶/欧文 |\n| ② 科学社会主义诞生 | **1848** | **《共产党宣言》**发表 |\n| ③ 从理论到实践 | **1871** | **巴黎公社**（无产阶级**首次尝试**） |\n| ④ 从理想到现实 | **1917** | **十月革命**（**第一次胜利**） |\n| ⑤ 从一国到多国 | 二战后 | 多个社会主义国家 |\n| ⑥ 中国特色社会主义 | 1978 至今 | 改革开放 → 新时代 |\n\n### 二、空想社会主义三大局限\n1. 不能揭示资本主义灭亡的**经济根源**\n2. 找不到实现社会主义的**社会力量**\n3. 找不到实现社会主义的**正确道路**（寄希望统治阶级良心发现）\n\n### 三、科学社会主义诞生条件\n\n| 类型 | 内容 |\n|---|---|\n| **客观条件** | 资本主义生产方式确立 + 三大工人运动（法国里昂、英国宪章、德国西里西亚） |\n| **主观条件** | 唯物史观 + 剩余价值学说（**两大基石**） |\n\n### 四、社会主义基本特征（5 大特征 必背 ⭐）\n\n| 特征 | 关键词 |\n|---|---|\n| ① 解放和发展生产力 | **根本任务** |\n| ② 无产阶级专政（人民民主专政） | 国家政权 |\n| ③ 以马克思主义为指导 | **指导思想** |\n| ④ 以共产党为领导核心 | **政治保证** |\n| ⑤ 以公有制为主体、按劳分配 | **经济基础** |\n\n> 加：消灭剥削、消除两极分化，最终共同富裕\n\n### 五、邓小平社会主义本质（必背 ⭐⭐）\n\n> \"**解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕**\"\n\n5 要素：解放/发展生产力（前两条） + 消灭剥削 + 消除两极分化 + 共同富裕（最终目标）\n\n### 六、列宁\"一国胜利论\"\n- 依据：**资本主义经济政治发展不平衡**\n- 实践：十月革命验证成功\n- 修正：马恩\"同时胜利论\"→ 列宁\"一国胜利论\"\n\n### 七、社会主义发展道路：统一性 + 多样性\n- 统一：科学社会主义基本原则普遍适用\n- 多样：各国国情不同\n- 中国：中国特色社会主义道路\n\n### 八、社会主义在曲折中前进\n- **总趋势**：前进上升（不可逆转）\n- **过程**：曲折艰巨（不可避免）\n- 哲学依据：否定之否定规律 + 新事物战胜旧事物的曲折性\n\n### 九、中国特色社会主义历史地位\n- 科学社会主义在 21 世纪的最新发展\n- 当代中国马克思主义、21 世纪马克思主义\n- 拓展发展中国家走向现代化的途径\n\n### ⚠ 易混点（第 6 章）\n- 见 `05_易混淆点.md` 表 6.1.1~6.1.4\n\n---\n\n## 第七章 共产主义崇高理想及其最终实现\n\n### 一、马克思预见未来社会的方法\n- **科学预见**，立足资本主义内在矛盾\n- 从现实矛盾**逻辑推演**，不搞细节描绘\n- 与空想社会主义本质区别\n\n### 二、共产主义社会基本特征（6 大特征 必背 ⭐⭐）\n\n| 序号 | 特征 |\n|---|---|\n| ① | 生产力高度发达，物质财富极大丰富 |\n| ② | 生产资料**全社会公有** |\n| ③ | 实行**各尽所能、按需分配** |\n| ④ | **三大差别**（工农、城乡、脑力体力）消失 |\n| ⑤ | **阶级消亡、国家消亡** |\n| ⑥ | 人的**自由而全面**发展 |\n\n### 三、共产主义实现的客观必然性（4 大依据）\n1. 生产力的极大发展（物质前提）\n2. 资本主义内在矛盾的必然发展\n3. 无产阶级革命和社会主义建设实践\n4. 共产主义运动的世界性\n\n### 四、共产主义实现的长期性（4 大原因 必背 ⭐）\n1. 物质条件需要漫长发展\n2. 社会主义自身建设和完善需要漫长探索\n3. 无产阶级思想觉悟和文化素质需要长期提升\n4. 国际斗争错综复杂，需要长期努力\n\n### 五、远大理想 vs 共同理想\n\n| 维度 | 内容 |\n|---|---|\n| **远大理想** | 实现共产主义（最终目标） |\n| **共同理想** | 中国特色社会主义/民族复兴（现阶段目标） |\n| 关系 | 共同理想是远大理想的**阶段性目标**和**必经阶段**，**辩证统一** |\n\n### 六、社会主义 vs 共产主义（必区分 ⭐ 错题 #36）\n\n| 维度 | 社会主义 | 共产主义 |\n|---|---|---|\n| 生产力 | 较发达 | **极大丰富** |\n| 公有制 | 公有制**为主体**，多种所有制并存 | **全社会公有** |\n| 分配 | **按劳分配**为主体 | **按需分配** |\n| 阶级 | 阶级**差别消失**，但仍有 | **阶级消亡** |\n| 国家 | 仍存在 | **国家消亡** |\n| 关系 | 共产主义**初级/第一阶段** | 共产主义**高级阶段** |\n\n> ⚠ 陷阱原句：\"社会主义是共产主义的高级阶段\"❌（错题 #36）\n\n### 七、马克思的两大伟大发现（错题 #37）\n1. **唯物史观**\n2. **剩余价值学说**（含**劳动二重性学说**）\n\n### ⚠ 易混点（第 7 章）\n- 见 `05_易混淆点.md` 表 7.1~7.4\n", "templates": "# 主观题答题模板\n\n> 累积每次复习中标记为\"主观题答这原理必写\"、\"主观题万能关键词\"的原理。\n> 阶段三冲刺背诵 + 阶段二真题对照练习。\n\n## 通用答题结构（万能 4 步）\n\n1. **点题**：题目考的是 X 原理\n2. **原理阐述**：内容（\"是什么 + 为什么\"） + 方法论意义\n3. **结合材料**：原理的关键词逐条对应材料事实\n4. **结论升华**：现实意义 / 时代价值\n\n---\n\n## 模板分类索引\n\n- 模板 1：**主观能动性与客观规律性辩证关系**（哲学高频）\n- 模板 2：**实践与认识的辩证关系**（认识论核心）\n- 模板 3：**矛盾普遍性与特殊性辩证关系**（\"活的灵魂\"）\n- 模板 4：**辩证否定观（扬弃）**（万能关键词题）\n- 模板 5：**两点论与重点论的统一**（主要矛盾 / 矛盾主要方面应用）\n- 模板 6：**真理的绝对性与相对性**（认识论）\n- 模板 7：**真理与价值的辩证统一**（认识论）\n- 模板 8：**社会存在与社会意识**（历史唯物主义 · 错题 #16）\n- 模板 9：**生产力与生产关系 / 经济基础与上层建筑**（人类社会两对基本矛盾）\n- 模板 10：**人民群众是历史的创造者**（群众史观）\n- 模板 11：**私人劳动与社会劳动的矛盾**（商品经济基本矛盾）\n- 模板 12：**国家垄断资本主义的实质与作用**（第 5 章核心 · 四个没有）\n- 模板 13：**当代资本主义新变化及其实质**（三个没有）\n- 模板 14：**资本主义的历史地位与必然趋势**（两个必然 + 两个绝不会）\n- 模板 15：**经济全球化的双重影响与中国应对**\n- 模板 16：**邓小平对社会主义本质的科学概括**\n- 模板 17：**社会主义在曲折中前进**（如何看待挫折）\n- 模板 18：**共产主义实现的必然性与长期性**（第 7 章核心）\n- 模板 19：**远大理想与共同理想的辩证统一**\n\n---\n\n## 模板 1：主观能动性与客观规律性辩证关系\n\n### 原理阐述（必背原句）\n\n> 尊重客观规律是发挥主观能动性的**前提**；发挥主观能动性是认识和利用客观规律的**必要条件**。两者辩证统一。\n\n### 正确发挥能动性的 4 要素\n\n- **实**：从客观实际出发\n- **律**：尊重客观规律\n- **物**：依赖一定的物质条件和手段\n- **践**：通过实践活动\n\n### 方法论\n\n- 既要尊重规律，反对**唯意志论**\n- 又要发挥能动性，反对**宿命论 / 机械决定论**\n\n### 适用题型\n\n- 自然改造 / 抗灾 / 生态保护\n- 经济政策制定（实事求是）\n- 任何含\"按规律办事\"+\"主观努力\"双重要素的材料\n\n---\n\n## 模板 2：实践与认识的辩证关系\n\n### 原理阐述\n\n**实践决定认识**（4 个表现）：\n- 实践是认识的**来源**\n- 实践是认识发展的**动力**\n- 实践是检验认识真理性的**唯一标准**\n- 实践是认识的**目的和归宿**\n\n**认识对实践的反作用**：\n- 正确认识（特别是科学理论）指导实践成功\n- 错误认识引向实践失败\n\n### 方法论\n\n- 坚持**实践第一**观点\n- 重视科学理论的指导作用\n- 反对**教条主义**（轻视实践）和**经验主义**（轻视理论）\n\n### 必区分（错题 #13）\n\n| 题干 | 选什么 |\n|---|---|\n| 实践对认识的\"作用 / 决定作用\" | **单向 4 个**（不含反作用） |\n| 实践与认识的\"辩证关系 / 相互关系\" | **双向 5 项**（含反作用） |\n\n### 适用题型\n\n- 改革开放经验总结（试点 → 推广）\n- 科学发现 / 工程突破\n- 党的理论创新（马克思主义中国化）\n\n---\n\n## 模板 3：矛盾普遍性与特殊性辩证关系（\"活的灵魂\"）\n\n### 原理阐述\n\n- 普遍性 = 共性（矛盾存在于一切事物）\n- 特殊性 = 个性（不同事物有不同矛盾）\n- 关系：**普遍性寓于特殊性之中**，特殊性包含普遍性；二者**相互联结、相互转化**\n- 地位：**矛盾问题的精髓**\n\n### 方法论（**\"活的灵魂\"**）\n\n**具体问题具体分析** —— 马克思主义活的灵魂。\n\n### 典型例句库\n\n- 经典：\"马克思主义普遍真理与中国实际相结合\"\n- 解剖麻雀、试点 → 推广、典型示范\n- 因地制宜 / 因人而异 / 因材施教\n- 反例：**白马非马**（割裂普特）\n\n### 适用题型\n\n- 中国特色社会主义道路解释（最高频！）\n- 改革试点经验推广\n- 地方政策因地制宜\n\n---\n\n## 模板 4：辩证否定观（\"扬弃\"万能题）\n\n### 原理阐述\n\n**辩证否定的 4 要素**：\n- **自我否定**（事物内部矛盾推动）\n- **联系环节**（新事物保留旧事物合理因素）\n- **发展环节**（前进上升运动）\n- **实质是扬弃**（取精华、去糟粕）\n\n### 方法论\n\n- 对旧事物：**批判继承**，不能全盘否定\n- 对新事物：**给予支持**，反对形而上学否定\n\n### 适用题型（**\"扬弃\"是万能关键词**）\n\n- 对待**中华传统文化** → 扬弃（取精华去糟粕，创造性转化创新性发展）\n- 对待**西方文化** → 扬弃（洋为中用，吸收借鉴而非全盘照搬）\n- 对待**马克思主义** → 扬弃式发展（继承 + 结合中国实际 + 时代化）\n- 改革开放经验：在自我否定中前进\n\n---\n\n## 模板 5：两点论与重点论的统一\n\n### 原理阐述\n\n- **主要矛盾 vs 次要矛盾**：多个矛盾中起决定作用的是主要矛盾\n- **矛盾主要方面 vs 次要方面**：一对矛盾中决定事物性质的是主要方面\n- **两点论**：既看主要也看次要\n- **重点论**：抓主要矛盾、抓主要方面\n\n### 方法论\n\n- **坚持两点论与重点论的统一**\n- 反对**一点论**（只看一面）和**均衡论**（不分主次）\n\n### 应用判别（错题 #11）\n\n- \"多个事中抓重点 / 牵牛鼻子 / 集中力量办大事\" → **主要矛盾**\n- \"一对矛盾两方面 / 主流支流 / 九个指头 / 事物性质\" → **主要方面**\n\n### 适用题型\n\n- 中国当前社会主要矛盾分析（人民日益增长的美好生活需要 vs 不平衡不充分的发展）\n- 评价历史事件 / 评价改革开放（看主流）\n- 工作方法（抓重点 + 兼顾全面）\n\n---\n\n## 模板 6：真理的绝对性与相对性 ⭐\n\n### 原理阐述（必背）\n\n**真理的绝对性**（三层含义）：\n1. 任何真理都是对客观事物及其规律的正确反映，都有不依赖于人的**客观内容**\n2. 人类认识具有**至上性**，每一真理的获得都是无限发展过程中的一个环节\n3. 承认客观真理 = 承认绝对真理\n\n**真理的相对性**（三层含义）：\n1. 任何真理对客观世界的反映在**广度上**是有限的（有待扩展）\n2. 任何真理对客观事物的反映在**深度上**是有限的（有待深化）\n3. 任何真理只是对世界某一**阶段、领域**的反映（有待发展）\n\n### 辩证关系\n\n- 二者**相互渗透、相互包含**：绝对寓于相对之中，相对中包含绝对的成分\n- 二者**相互转化**：真理发展是从相对真理走向绝对真理的**无限过程**\n- 每一具体真理都是绝对性与相对性的**统一**\n\n### 方法论\n\n- 既要承认真理是客观的、绝对的 → 反对**相对主义**（怀疑论、不可知论）\n- 又要承认真理是发展的、相对的 → 反对**绝对主义**（教条主义、僵化）\n- 对待马克思主义：既坚持其基本原理（绝对性），又结合时代发展（相对性）\n\n### 适用题型\n\n- 马克思主义中国化 / 与时俱进 / 理论创新\n- 科学真理的发展过程（牛顿力学 → 相对论）\n- 如何对待经典理论（既坚持又发展）\n- 反对教条主义和经验主义\n\n---\n\n## 模板 7：真理与价值的辩证统一 ⭐\n\n### 原理阐述\n\n**真理**（认识论范畴）：\n- 主观对客观的正确反映\n- 强调**合规律性**（认识符合事物本来面目）\n- 回答\"**是什么**\"\n\n**价值**（实践论范畴）：\n- 客体对主体需要的满足关系\n- 强调**合目的性**（事物对人有用、有意义）\n- 回答\"**有什么用 / 应当怎样**\"\n\n### 辩证统一关系\n\n1. **真理是价值的前提**：只有正确认识规律才能创造价值，违背规律的\"价值追求\"必然失败\n2. **价值是真理的导向**：人的认识活动以满足人的需要为目的；价值取向影响真理探索方向\n3. **实践是真理与价值统一的基础**：在实践中追求**真理性 + 价值性**的统一\n\n### 方法论：合规律性 + 合目的性 统一\n\n- 既要**尊重规律**（求真）—— 不可违背客观规律\n- 又要**满足人的需要**（求善）—— 一切发展为了人民\n- 真善美统一 = 真理 + 价值 + 美的统一\n\n### 适用题型\n\n- **生态文明建设**（尊重自然规律 + 满足人民生态需要）\n- **科技伦理**（技术真理 + 价值导向 / 转基因、AI 伦理）\n- **以人民为中心**的发展思想\n- **新发展理念**（创新协调绿色开放共享）\n- 经济发展 vs 社会公平\n\n---\n\n## 模板 8：社会存在与社会意识 ⭐（错题 #16 强化）\n\n### 原理阐述\n\n**社会存在**（物质方面）：\n- 指**物质生活条件**总和\n- 包括：① **物质生产方式**（决定性因素）② 地理环境 ③ 人口因素\n\n**社会意识**（精神方面）：\n- 是社会精神生活过程，是社会存在的反映\n- 包括：意识形态（政治法律思想、道德、艺术、宗教、哲学）+ 非意识形态（自然科学、语言、形式逻辑）\n\n### 辩证关系（核心 ⭐）\n\n**① 社会存在决定社会意识**：\n- 社会意识的内容**根源于**社会存在\n- 社会存在的变化**决定**社会意识的变化\n\n**② 社会意识对社会存在具有相对独立性 + 能动反作用** —— 5 表现（必背 ⭐⭐）：\n\n| 表现 | 关键词 |\n|---|---|\n| ① 与社会存在发展具有**不平衡性** | **不**平衡 |\n| ② 内部各形式**相互影响** | 相**互**影响 |\n| ③ 具有**历史继承性** | 历史**继**承 |\n| ④ 对社会存在的**能动反作用** | **反**作用 |\n| ⑤ 有自身**发展规律** | 内在**规**律 |\n\n> 五字诀：**不 / 互 / 继 / 反 / 规** ⭐ 错题 #16 必背口诀\n\n### 方法论\n\n- **既要重视物质生产**（决定作用）—— 经济建设为中心\n- 又要**重视意识形态建设**（能动反作用）—— 文化自信、精神文明\n- 反对**经济决定论**（忽视意识能动性）\n- 反对**唯心主义**（夸大意识能动性）\n\n### 必区分（错题 #16 高频陷阱）\n\n- ✅ \"相对独立性\" → 不平衡 / 相互影响 / 历史继承 / 能动反作用 / 内在规律\n- ❌ \"**同步性**\"、\"**一致性**\"、\"完全决定\"、\"完全独立\" —— 反义陷阱必排除\n\n### 适用题型\n\n- **文化自信** / 中华优秀传统文化创造性转化创新性发展\n- **意识形态建设** / 社会主义核心价值观\n- **精神文明与物质文明协调发展**\n- 落后地区如何发展（既要发展经济，又要重视教育文化）\n\n---\n\n## 模板 9：生产力与生产关系 / 经济基础与上层建筑 ⭐⭐（人类社会两对基本矛盾）\n\n### 原理阐述\n\n**人类社会的两对基本矛盾**：\n\n| 对 | 矛盾内容 |\n|---|---|\n| 第一对 | **生产力 ↔ 生产关系** |\n| 第二对 | **经济基础 ↔ 上层建筑** |\n\n### 第一对：生产力与生产关系（构成生产方式）\n\n**生产力决定生产关系**：\n- 生产力**决定**生产关系的性质\n- 生产力**发展**决定生产关系的变革\n\n**生产关系反作用于生产力**：\n- 适合 → **推动**生产力发展\n- 不适合 → **阻碍**生产力发展\n\n**规律**：**生产关系一定要适合生产力状况的规律**\n\n### 第二对：经济基础与上层建筑\n\n**经济基础**：占统治地位的生产关系总和\n\n**上层建筑**：建立在经济基础之上的意识形态 + 政治法律制度（含政治上层建筑：国家、政党、军队、警察、法庭、监狱）\n\n**经济基础决定上层建筑**：\n- 经济基础**决定**上层建筑的产生、性质、变革\n\n**上层建筑反作用于经济基础**：\n- 服务于**先进**经济基础 → **促进**社会发展\n- 服务于**腐朽**经济基础 → **阻碍**社会发展\n\n**规律**：**上层建筑一定要适合经济基础状况的规律**\n\n### 方法论：改革是社会主义社会发展的直接动力\n\n- **改革**就是调整**不适应**生产力的生产关系、不适应经济基础的上层建筑\n- 改革不是否定社会主义，而是**社会主义制度的自我完善和发展**\n\n### 适用题型\n\n- **改革开放** / 经济体制改革（生产关系调整）\n- **政治体制改革**（上层建筑调整）\n- **全面深化改革**总目标\n- 历史评价问题（用社会基本矛盾分析）\n- **错题 #17、#18、#19** 的核心原理：构成 vs 决定、4 维度清单、政治上层建筑识别\n\n---\n\n## 模板 10：人民群众是历史的创造者 ⭐⭐（群众史观）\n\n### 原理阐述\n\n**人民群众**：一切对社会历史发展起推动作用的人们，**主体是劳动群众**。\n\n**人民群众是历史的创造者**（三大作用 必背 ⭐）：\n1. 人民群众是**物质财富**的创造者\n2. 人民群众是**精神财富**的创造者\n3. 人民群众是**社会变革**的决定力量\n\n### 但人民群众创造历史活动受**历史条件制约**\n\n- 受经济条件制约\n- 受政治条件制约\n- 受文化条件制约\n- ⚠ 这不是否定群众作用，而是指出**历史合力**\n\n### 群众观点和群众路线（党的根本观点和路线）\n\n**群众观点**：\n- 坚信人民群众自己解放自己\n- 全心全意为人民服务\n- 一切向人民负责\n- 虚心向人民群众学习\n\n**群众路线**：\n> **一切为了群众，一切依靠群众，从群众中来，到群众中去**\n\n### 与杰出人物的辩证关系（必区分）\n\n| 维度 | 人民群众 | 杰出人物 |\n|---|---|---|\n| 历史地位 | **决定力量、创造主体** | 重要推动作用 |\n| 作用方式 | 直接创造物质和精神财富 | **加速或延缓**历史进程 |\n| 哲学定位 | 历史唯物主义出发点 | 在一定条件下发挥重要作用 |\n\n> ⚠ 高频陷阱：\n> - \"杰出人物**改变**历史发展方向\"❌（杰出人物只能加速/延缓，**不能改变**总方向）\n> - \"杰出人物**决定**历史\"❌（人民群众才是决定力量）\n\n### 方法论\n\n- **坚持以人民为中心**的发展思想（人民至上）\n- **江山就是人民、人民就是江山**\n- 反对**英雄史观**（夸大杰出人物作用）\n- 反对**宿命论 / 历史虚无主义**\n\n### 适用题型\n\n- **脱贫攻坚** / **共同富裕** / 民生工程\n- **以人民为中心**的发展思想\n- 党的群众路线教育\n- 评价历史人物 / 历史事件\n- 中国式现代化\"为了人民、依靠人民、人民共享\"\n\n---\n\n## 模板 11：私人劳动与社会劳动的矛盾（商品经济基本矛盾）\n\n### 原理阐述（必背原句）\n\n> 私人劳动和社会劳动的矛盾是**以私有制为基础的商品经济的基本矛盾**。这是因为：\n> 1. 私人劳动和社会劳动的矛盾**决定着商品经济的本质及其发展过程**；\n> 2. 这一矛盾是商品经济**其他一切矛盾**（使用价值与价值、具体劳动与抽象劳动）**的基础**；\n> 3. 这一矛盾决定着**商品生产者的命运**。\n>\n> 私人劳动只有通过**商品成功交换**才能转化为社会劳动；卖不出去则私人劳动得不到社会承认。\n\n### 方法论意义\n\n- 在私有制商品经济中，矛盾不可根除，只能通过市场调节缓和\n- 这一矛盾是资本主义基本矛盾（生产社会化 vs 私人占有制）的**前提和基础**\n\n### 适用题型\n\n- 商品经济本质 / 价值规律 / 私有制问题\n- 中国社会主义市场经济与资本主义市场经济的本质区别\n\n### 必区分\n\n| 阶段 | 基本矛盾 |\n|---|---|\n| 简单商品经济（私有制基础） | **私人劳动 vs 社会劳动** |\n| 资本主义经济 | **生产社会化 vs 资本主义私人占有制** |\n\n---\n\n## 模板 12：国家垄断资本主义的实质与作用 ⭐（第 5 章核心主观题）\n\n### 原理阐述（点题）\n国家垄断资本主义是**国家政权与私人垄断资本融合在一起**的垄断资本主义，是垄断资本主义发展到一定阶段的产物。\n\n### 双重作用（辩证看）\n\n**积极方面**：\n- 一定程度上有利于社会生产力发展\n- 资源配置更合理\n- 部分缓解资本主义基本矛盾\n\n**消极/局限**：\n- 没有改变资本主义私有制本质\n- 没有解决资本主义基本矛盾，只是暂时缓和\n- 工人受国家与垄断资本的**双重剥削**\n\n### 本质：四个\"没有\"（必写 ⭐）\n1. ❌ 没有改变资本主义**私有制**\n2. ❌ 没有改变资本主义**基本矛盾**\n3. ❌ 没有改变剥削工人**剩余价值**本质\n4. ❌ 没有**自动过渡**到社会主义\n\n### 结论升华\n国家垄断资本主义是**资本主义生产关系的局部调整**，是私人垄断利用国家机器为自己服务的手段；列宁称其为\"走向社会主义的入口\"，但**本身仍是资本主义**，**为社会主义准备物质条件和组织形式**。\n\n---\n\n## 模板 13：当代资本主义新变化及其实质 ⭐（高频主观题）\n\n### 原理阐述（点题）\n当代资本主义在生产资料所有制、劳资关系、阶级结构、调节机制、政治制度等方面发生了一系列重大新变化。\n\n### 新变化的 5 大表现\n1. **生产资料所有制变化**：法人所有制、机构投资者\n2. **劳资关系和分配关系变化**：工人持股、福利国家、社会保障\n3. **社会阶级阶层结构变化**：中等收入阶层扩大、新工人阶级\n4. **经济调节机制和危机形态变化**：国家干预常态化、金融型危机\n5. **政治制度变化**：政党更替、利益集团政治\n\n### 新变化的动力 4 条（多选漏选高发，错题 #34）\n\n| 类型 | 动力 |\n|---|---|\n| **内因** | ① 科技革命+生产力发展（根本动因）<br>② 资本主义内在矛盾的自我调整 |\n| **外因** | ③ **工人阶级长期斗争**<br>④ **社会主义国家影响和示范** |\n\n### 实质：三个\"没有\"（必写 ⭐）\n1. ❌ 没有改变资本主义**私有制基础**\n2. ❌ 没有改变资本主义**剥削本质**\n3. ❌ 没有改变资本主义**基本矛盾**\n\n### 结论升华\n新变化是**资本主义生产关系的局部调整**，是资本主义为延缓灭亡而进行的**自我调整**，**不是**向社会主义的自动过渡。\n\n---\n\n## 模板 14：资本主义的历史地位与必然趋势（两个必然 + 两个绝不会）⭐⭐ 高频压轴题\n\n### 原理阐述（点题）\n资本主义必然为社会主义所代替，这是社会发展的总趋势；但这是一个**漫长的历史过程**。\n\n### 两个必然（揭示总趋势）\n- 资本主义**必然灭亡**\n- 社会主义**必然胜利**\n- 根本依据：**生产社会化与资本主义私人占有制**之间的矛盾（资本主义基本矛盾）\n\n### 两个绝不会（揭示长期性）\n- 一种社会形态，在它所能容纳的全部生产力发挥出来**以前**，**绝不会灭亡**\n- 新的更高的生产关系，在它的物质存在条件**于旧社会胎胞里成熟以前**，**绝不会出现**\n\n### 二者辩证统一关系\n- **两个必然**揭示历史发展的**客观规律性**与必然性（不可避免）\n- **两个绝不会**揭示历史发展的**艰巨性**与长期性（不可超越）\n- **缺一不可**：单写\"两个必然\" = 空想/激进；单写\"两个绝不会\" = 保守/悲观\n\n### 结论升华\n我们要坚定**资本主义必然灭亡、社会主义必然胜利**的信念，同时也要正视社会主义**取代资本主义是一个长期曲折的历史过程**；在当前阶段必须**坚持中国特色社会主义道路**，发展生产力，为社会主义最终胜利积累物质条件。\n\n---\n\n## 模板 15：经济全球化的双重影响与中国应对\n\n### 原理阐述（点题）\n经济全球化是经济要素在全球范围内流动配置的过程，**实质是资本的全球扩张**。它是科技革命和生产力发展的必然结果，是**资本输出的当代深化**。\n\n### 双重影响（辩证看）\n\n**积极**：\n- 有利于资源在全球范围内优化配置\n- 推动生产力和科技文化发展\n- 加速国际分工深化\n\n**消极**：\n- 加剧**南北差距**\n- 金融风险全球化、危机传染\n- 国家**主权和安全**受到冲击\n- 旧的国际经济秩序**未根本改变**\n\n### 中国应对策略\n1. **积极参与**全球化进程，扩大开放\n2. 提高**自主创新能力**和核心竞争力\n3. 推动**国际经济秩序公正合理化**（一带一路、构建人类命运共同体）\n4. **趋利避害**，防范金融风险，维护经济安全主权\n\n### 结论升华\n经济全球化是不可逆转的历史趋势；我们应在坚持独立自主基础上，**积极参与、趋利避害**，让全球化更好造福各国人民。\n\n---\n\n## 模板 16：邓小平对社会主义本质的科学概括 ⭐⭐\n\n### 原理阐述（必背原句）\n> \"**解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕**\"\n> ——邓小平 1992 年南方谈话\n\n### 5 要素分析\n1. **解放生产力**（前提）\n2. **发展生产力**（根本任务）\n3. **消灭剥削**（制度基础）\n4. **消除两极分化**（公平要求）\n5. **共同富裕**（最终目标）\n\n> 核心：**发展生产力**（手段）+ **共同富裕**（目的）\n\n### 与社会主义基本特征的区别\n- **基本特征**（5 条）关注**制度形态**（指导/政权/所有制/政党/任务）\n- **本质**（5 句）关注**目的和功能**\n\n### 现实意义\n- 改革开放就是**解放生产力**\n- \"三个有利于\"标准（有利于发展生产力、综合国力、人民生活水平）\n- 共同富裕是社会主义的**根本原则**和**最终目标**\n\n---\n\n## 模板 17：社会主义在曲折中前进（如何看待挫折）⭐\n\n### 原理阐述\n社会主义发展遵循**总趋势前进上升、过程曲折艰巨**的辩证规律。\n\n### 总趋势前进的必然性\n- 资本主义基本矛盾决定其必然被代替\n- \"**两个必然**\"揭示客观规律\n\n### 过程曲折的必然性\n1. 新事物战胜旧事物需要长期过程\n2. 国际敌对势力打压\n3. 自身建设规律探索性强\n4. 经济文化基础薄弱\n\n### 哲学依据\n- **否定之否定规律**（前进性 + 曲折性辩证统一）\n- **新事物战胜旧事物**的曲折性\n\n### 结论升华\n我们要坚定社会主义必胜信念，同时正视**道路曲折**；\n坚持**中国特色社会主义道路**，**前途光明、道路曲折**。\n\n---\n\n## 模板 18：共产主义实现的必然性与长期性 ⭐⭐ 第 7 章核心\n\n### 原理阐述（点题）\n共产主义是马克思主义关于未来社会的**科学预见**，是人类社会发展的**必然趋势**，但其实现是一个**长期历史过程**。\n\n### 实现的客观必然性（4 大依据）\n1. **生产力的极大发展**（物质前提）\n2. 资本主义内在矛盾的**必然发展**\n3. **无产阶级革命**和社会主义建设实践\n4. 共产主义运动的**世界性**\n\n### 实现的长期性（4 大原因）\n1. **物质条件**需要漫长发展\n2. **社会主义自身建设**需要漫长探索\n3. **无产阶级思想觉悟**需要长期提升\n4. **国际斗争**错综复杂\n\n### 与两个必然 + 两个绝不会呼应\n- **两个必然** = 必然性（总趋势）\n- **两个绝不会** = 长期性（不可超越）\n\n### 结论升华\n我们要**坚定共产主义远大理想**，同时立足**社会主义初级阶段**实际，把**远大理想**与**共同理想**统一于中国特色社会主义伟大实践。\n\n---\n\n## 模板 19：远大理想与共同理想的辩证统一 ⭐\n\n### 原理阐述\n- **远大理想** = 共产主义（最终目标）\n- **共同理想** = 中国特色社会主义、民族复兴（现阶段）\n\n### 二者关系\n1. **共同理想**是**远大理想**的**阶段性目标**\n2. **共同理想**是实现**远大理想**的**必经阶段**\n3. 二者**辩证统一**于中国特色社会主义伟大实践\n4. 不能割裂二者，更不能用共同理想否定远大理想\n\n### 青年使命\n- **坚定理想信念**（远大+共同）\n- **投身伟大实践**\n- **脚踏实地**从小事/本职做起\n\n---\n\n## 答题口诀汇总\n\n- 实践问题 → \"扬弃\" + 实践决定认识\n- 改革开放 → 主要矛盾 + 普特结合 + 实践标准\n- 文化继承 → \"扬弃\"（去其糟粕取其精华）\n- 中国特色 → 矛盾普特辩证关系 + 具体问题具体分析\n- 尊重规律 + 主观努力 → 主观能动性 vs 客观规律性\n", "confuse": "# 易混淆点对比速查表\n\n> 按\"对比主题\"组织（与 `02\\_核心考点.md` 按章节组织互补）。\n> 每节复习产生的易混点同步到此，考前晨快速过一遍。\n\n\\---\n\n## 导论：马克思主义观\n\n### 表 1.1 · 产生条件 5 重区分（必考陷阱！多次踩坑）\n\n|维度|答|易混项|\n|-|-|-|\n|经济**根源**|资本主义经济社会的发展（生产社会化 vs 私人占有的结构性矛盾）|❌ 不是经济危机|\n|阶级**基础**|无产阶级反对资产阶级的斗争（三大工人运动）|❌ 不是工人阶级本身|\n|思想**渊源**|德国古典哲学 + 英国古典政治经济学 + 英法空想社会主义|—|\n|自然科学**前提**|细胞学说 + 能量守恒与转化定律 + 达尔文进化论|—|\n|**直接体现**|周期性经济危机|❌ 不是根源！|\n\n> 口诀：根源是\"发展\"，体现是\"危机\"。看到\"经济根源\"题干，\\*\\*绝不选\"危机\"\\*\\*。\n\n### 表 1.2 · 立场体系 4 重区分（**最高频陷阱**，必背）\n\n|问法|答|性质|\n|-|-|-|\n|基本**立场**|站在无产阶级和人民大众立场上|屁股**坐**哪|\n|最鲜明**政治立场**|致力于实现最广大人民根本利益|为谁**做**事|\n|最鲜明**品格**|人民性|属性**是**什么|\n|崇高**理想**|共产主义社会|**奔**向哪|\n\n> 口诀：\\*\\*坐 / 做 / 是 / 奔\\*\\*\n\n### 表 1.3 · 基本原理 vs 鲜明特征\n\n|概念|内容|性质|\n|-|-|-|\n|基本**原理**（三位一体）|立场 + 观点 + 方法|构成元素|\n|鲜明**特征**（属性）|科学性 / 人民性 / 实践性 / 发展性 / 革命性|属性/特征|\n|最高**概括**|科学性与革命性的统一|—|\n|最显著**特征**|实践性|—|\n\n### 表 1.4 · 组成部分的不同提法\n\n|问法|答|\n|-|-|\n|三个基本组成部分|马哲 / 马政经 / 科社|\n|理论**核心 / 结论**|科学社会主义|\n|理论**基础**|马克思主义哲学|\n|理论**论证**|马克思主义政治经济学|\n\n\\---\n\n## 第一章·一 辩证唯物论\n\n### 表 2.1 · 四种\"主义\"识别\n\n|命题特征|属于|代表|\n|-|-|-|\n|心、感觉、意志 → 本原|主观唯心|贝克莱\"存在即被感知\"、王阳明\"心外无物\"、孟子\"万物皆备于我\"|\n|理念、上帝、绝对精神、天命 → 本原|客观唯心|柏拉图、黑格尔、朱熹\"理\"、\"生死有命富贵在天\"|\n|金木水火土、气 → 本原|古代朴素唯物|五行说|\n|原子 = 世界本原|近代形而上学唯物|机械论|\n|客观实在 + 物质决定意识 + 意识能动|辩证唯物|马克思|\n\n> 口诀：\\*\\*主观看\"我\"，客观看\"它\"\\*\\*\n\n### 表 2.2 · 物质 / 马哲 — 特性 / 属性 / 形式 区分（极易混）\n\n|主语|答|\n|-|-|\n|**物质**的唯一特性|客观实在性|\n|**物质**的根本属性 / 存在方式|运动|\n|物质**运动**的存在形式|时间与空间|\n|**马哲**的最高概括|科学性与革命性的统一|\n|**马哲**最显著特征|实践性|\n|**马哲**研究对象|自然、社会、思维发展的一般规律|\n\n### 表 2.3 · 主观能动性 vs 客观规律性（**主观题必背**）\n\n|角色|内容|\n|-|-|\n|前提|尊重客观规律是发挥主观能动性的**前提**|\n|必要条件|发挥主观能动性是认识和利用客观规律的**必要条件**|\n|正确发挥 4 要素|**实**（实际）+ **律**（规律）+ **物**（物质条件）+ **践**（实践）|\n\n### 表 2.4 · 辩证唯物论 6 大命题清单（多选核对必勾）\n\n1. 物质是世界本原（统一于物质）\n2. 物质决定意识 + 意识有能动反作用\n3. **运动是物质的根本属性**（常漏）\n4. 时空是物质运动的存在形式\n5. 客观规律性 + 主观能动性辩证统一\n6. 矛盾是事物发展的源泉和动力\n\n\\---\n\n## 第一章·二 唯物辩证法\n\n### 表 3.1 · 矛盾同一性 vs 斗争性 vs 特殊性（典型例句陷阱）\n\n|例句|体现|\n|-|-|\n|**\"和而不同\" / 刚柔相济 / 祸福相依 / 塞翁失马**|**同一性**（含转化）|\n|\"一物降一物\" / 你死我活 / 针锋相对|斗争性|\n|\"一把钥匙开一把锁\" / 因地制宜 / 因材施教|**特殊性**（不同事物不同矛盾）|\n\n> 同一性是\\*\\*相对的\\*\\*，斗争性是\\*\\*绝对的\\*\\*。\n\n### 表 3.2 · 主要矛盾 vs 矛盾主要方面（**反复混淆点**，必区分）\n\n|类型|概念|应用例句|\n|-|-|-|\n|**主要矛盾**|多个矛盾中起决定作用的|牵牛要牵牛鼻子 / 集中力量办大事 / 抓重点 / 一个中心两个基本点|\n|**矛盾主要方面**|一对矛盾两端中决定事物性质的|九个指头与一个指头 / 主流支流 / 看主流 / 评价改革开放看主要成就 / 事物性质|\n\n> 判别口诀：\n> - \\*\\*多个事\\*\\*中抓重点 / 牵鼻子 / 集中办大事 → \\*\\*主要矛盾\\*\\*\n> - \\*\\*一对矛盾两方面\\*\\* / 主流支流 / 事物性质 → \\*\\*矛盾主要方面\\*\\*\n\n### 表 3.3 · 矛盾普遍性 vs 特殊性（典型例句必记）\n\n|体现普特**辩证关系**的例句|性质|\n|-|-|\n|马克思主义普遍真理与中国实际相结合|✅ 经典|\n|一把钥匙开一把锁|✅|\n|解剖麻雀（从个别认识一般）|✅|\n|试点 → 推广|✅|\n|麻雀虽小五脏俱全|✅|\n|典型示范|✅|\n|因地制宜 / 因人而异 / 因材施教|✅|\n|**白马非马**|❌ **反例**（形而上学割裂普特）|\n\n### 表 3.4 · 辩证否定 4 要素 vs 形而上学否定\n\n|辩证否定（必勾全 4）|形而上学否定（错）|\n|-|-|\n|自我否定|外力强加|\n|联系环节|简单中断|\n|发展环节|倒退/原地|\n|**扬弃**（取精华去糟粕）|彻底消灭 / 全盘否定|\n\n> \\*\\*主观题万能关键词：\"扬弃\"\\*\\*\n> 对待传统文化、西方文化、马克思主义 → 全用\"扬弃\"\n\n### 表 3.5 · 量变 vs 质变 例句\n\n|例句|体现|\n|-|-|\n|千里之堤溃于蚁穴 / 冰冻三尺非一日之寒 / 不积跬步无以至千里|量变 → 质变|\n|**拔苗助长**|**激变论（错）**——否认量变积累|\n|庸俗进化论|**错**——只承认量变否认质变|\n\n### 表 3.6 · 内因 vs 外因\n\n|因|地位|关系|\n|-|-|-|\n|内因|**根据**（第一位）|外因通过内因起作用|\n|外因|**条件**（第二位）|不能脱离内因起作用|\n\n> 典型例句：\"苍蝇不叮无缝的蛋\" → 内因为根据\n\n### 表 3.7 · 真象 vs 假象 vs 错觉（陷阱：客观 / 主观）\n\n|概念|性质|例|\n|-|-|-|\n|真象|正面表现本质|—|\n|**假象**|**客观存在**（本质的反面表现）|海市蜃楼|\n|**错觉**|**主观错误**（不属于现象范畴）|杯弓蛇影|\n\n> 注意：假象 = 客观，错觉 = 主观。\n\n### 表 3.8 · 三大规律地位\n\n|规律|揭示|\n|-|-|\n|对立统一|事物发展的**动力**（核心规律）|\n|质量互变|事物发展的**状态 / 形式**|\n|否定之否定|事物发展的**方向 / 道路**（前进性 + 曲折性）|\n\n\\---\n\n## 第二章 认识论（6/20 在做）\n\n### 表 4.1 · 唯物反映论 vs 唯心先验论\n\n|路线|方向|主张|\n|-|-|-|\n|唯物主义反映论|\"从物到感觉和思想\"|认识是对客观的反映|\n|唯心主义先验论|\"从思想和感觉到物\"|认识是主观自生 / 神授|\n\n### 表 4.2 · 旧唯物直观反映论 vs 辩证唯物能动反映论\n\n|维度|旧唯物（费尔巴哈）|辩证唯物|\n|-|-|-|\n|性质|**直观**反映论|**能动**反映论|\n|状态|消极、被动（照镜子）|主动、创造（实践基础上的反映 + 创造）|\n|是否承认实践|否|是（核心）|\n|特征|摹写性|**摹写性 + 创造性**|\n\n### 表 4.3 · 感性认识 vs 理性认识\n\n|维度|感性认识|理性认识|\n|-|-|-|\n|形式|感觉 / 知觉 / 表象|概念 / 判断 / 推理|\n|内容|现象、外部联系|本质、内部联系|\n|特点|具体、生动、直接|抽象、深刻、间接|\n|错误倾向|**经验主义**（轻视理论）|**教条主义**（轻视实践）|\n\n### 表 4.4 · 实践三大形式 · 三个\"最\"\n\n|问法|答|\n|-|-|\n|**最基本**的实践形式|物质生产实践|\n|处理人与人关系 / **变革社会关系**|社会政治实践|\n|体现**精神生产**|科学文化实践|\n\n### 表 4.5 · 实践对认识的 4 个\"角色\"（多选必勾全）\n\n|角色|关键句|\n|-|-|\n|来源|一切真知都从实践中来|\n|动力|实践提出新问题、提供新工具|\n|唯一标准|主观与客观比对的桥梁|\n|目的归宿|认识回到实践应用|\n\n### 表 4.6 · 实践对认识\"决定作用\" vs \"辩证关系\"（**新错题 #13 的判别**）\n\n|题干表述|选什么|\n|-|-|\n|实践对认识的**作用 / 决定作用 / 表现**|**单向**（仅 4 个：来源/动力/标准/目的）|\n|实践与认识的**辩证关系 / 相互关系**|**双向**（4 个 + 认识对实践的反作用）|\n\n### 表 4.7 · \"唯一\"字眼陷阱集合\n\n|表述|对错|\n|-|-|\n|实践是认识的**唯一来源**|✅|\n|实践是认识发展的**唯一动力**|❌（实践是**根本**动力）|\n|实践是检验真理的**唯一标准**|✅|\n|**逻辑证明**可替代实践成为真理标准|❌（仅辅助手段）|\n|**多数人承认**就是真理|❌|\n|**间接经验**是认识的来源之一|❌（间接经验是**途径**，来源唯一是实践）|\n\n### 表 4.8 · 两次飞跃 · 哪次更重要？\n\n|飞跃|方向|重要性|\n|-|-|-|\n|第一次|感性 → 理性（实践 → 认识）|解决\"认识\"问题|\n|**第二次**|理性 → 实践（认识 → 实践）|**更重要**（认识的目的在于指导实践）|\n\n### 表 4.9 · 真理的\"性\"字陷阱\n\n|表述|对错|\n|-|-|\n|真理的**根本属性**是客观性|✅|\n|真理的根本属性是阶级性 / 主观性|❌|\n|任何真理都包含绝对性 + 相对性|✅|\n|真理就是绝对真理 / 真理就是相对真理|❌（割裂）|\n|真理面前人人平等|✅（因客观性）|\n\n### 表 4.10 · 实践标准的确定性 vs 不确定性\n\n|维度|内容|\n|-|-|\n|确定性（绝对性）|实践是**唯一**标准，能最终判定|\n|不确定性（相对性）|实践有**历史局限性**，一时未必判得清|\n|关系|辩证统一（不能只承认其一）|\n\n\\---\n\n## 第三章 历史唯物主义\n\n* 待补充（6/20 计划本日讲）\n\n## 第四章 政治经济学\n\n### 表 6.0 · 商品经济产生条件：前提 vs 决定性条件\n\n|条件|内容|单选关键词|\n|-|-|-|\n|**前提 / 一般条件**|社会分工|\"前提\"、\"基础\"、\"一般条件\"|\n|**决定性条件 / 直接原因**|生产资料和劳动产品属于不同所有者|\"决定性\"、\"直接原因\"、\"根本原因\"|\n\n> 陷阱：问\"决定性条件\"误选社会分工 = 错\n\n### 表 6.0a · 使用价值 vs 价值 vs 交换价值\n\n|概念|属性|反映关系|\n|-|-|-|\n|使用价值|**自然属性**|人与自然|\n|**价值** ⭐|**社会属性 / 本质属性**|人与人（生产者间经济关系）|\n|交换价值|价值的**表现形式**|商品间数量关系|\n\n**关键命题**（多选必背）：\n\n* 价值是交换价值的**基础 / 内容**\n* 交换价值是价值的**表现形式**\n* 使用价值是**交换价值**的物质承担者\n* 使用价值是**价值**的物质承担者\n* 没有使用价值 → 一定没有价值 ⚠ 多选漏选高频\n\n### 表 6.0b · 商品三要素（缺一不可）\n\n|要素|反例|\n|-|-|\n|**用来交换**|自家种自家吃的玉米 ❌ / 朋友赠送的礼物 ❌|\n|满足某种需要|（略）|\n|**劳动产品**|阳光、空气、自然水 ❌|\n\n> 多选陷阱：必须三个条件全满足才算商品。\"有用 + 是劳动产品\" ≠ 商品。\n\n### 表 6.0c · 商品的本质属性 vs 物质的根本属性（跨章陷阱）\n\n|问法|答案|学科|\n|-|-|-|\n|商品的本质属性 / 社会属性|**价值**|政经|\n|商品的自然属性|使用价值|政经|\n|物质的根本属性|**运动**|哲学（跨章陷阱 ⚠）|\n|价值的源泉|**抽象劳动**|政经（不是使用价值！）|\n\n### 表 6.0d · 具体劳动 vs 抽象劳动\n\n|劳动|创造|反映|属性|价值源泉|\n|-|-|-|-|-|\n|具体劳动|使用价值|人与自然|自然属性|❌|\n|**抽象劳动** ⭐|**价值**|人与人|社会属性|✅|\n\n> 一句话：\"具体造用，抽象造值\"\n> 陷阱：\n> - \"具体劳动是价值源泉\" ❌\n> - \"抽象劳动创造使用价值\" ❌\n> - 两者不是两次劳动，是同一过程两个方面\n\n### 表 6.0e · 劳动生产率 vs 价值量（反比关系必考）\n\n|类型|单位价值量|同时间总价值|使用价值量|利润|\n|-|-|-|-|-|\n|**社会**生产率↑|**↓**（反比）|不变|↑|—|\n|**个别**生产率↑|不变|↑|↑|**赚超额利润**|\n|劳动强度↑|不变|↑|↑|—|\n|劳动熟练度↑|不变|↑|↑|—|\n\n> 必背：\n> - 单位价值量 = 社会必要劳动时间 / 单位商品\n> - 同时间总价值量 = 抽象劳动总量（不随社会生产率变化）\n> - \\*\\*复杂劳动 = 自乘 / 多倍的简单劳动\\*\\*\n\n### 表 6.0f · 个别 vs 社会 劳动时间\n\n|关系|结果|\n|-|-|\n|个别 < 社会|个别价值 < 社会价值 → 赚超额利润|\n|个别 = 社会|持平|\n|个别 > 社会|个别价值 > 社会价值 → 亏损|\n\n### 表 6.0g · 价值形式 4 阶段（口诀：简扩一货）\n\n|阶段|关键特征|\n|-|-|\n|简单/偶然|单一商品偶然交换|\n|总和/扩大|系列商品交换|\n|**一般**价值形式|一般等价物出现，**不固定**|\n|**货币**形式|一般等价物**固定**到金银|\n\n> 货币 vs 一般等价物 唯一区别：是否固定\n\n### 表 6.0h · 货币五大职能（必考！）\n\n|职能|货币状态|时间关系|谁能执行|高频陷阱|\n|-|-|-|-|-|\n|**价值尺度**|**观念**中|—|货币/纸币|不需现实货币|\n|**流通手段**|现实|**即时**(钱货同时)|货币/纸币|W—G—W|\n|贮藏手段|现实|—|**仅足值金属**|纸币 ❌ 不能贮藏|\n|**支付手段**|现实|**延时**(钱货分离)|货币/纸币|还/缴/付字眼|\n|世界货币|现实|—|通常仅金银|—|\n\n> 最基本两职能 = 价值尺度 + 流通手段\n> 价格 = 价值的\\*\\*货币表现\\*\\*\n\n### 表 6.0i · 流通手段 vs 支付手段（最易混 ⚠⚠）\n\n|场景|职能|判定|\n|-|-|-|\n|现金买菜|流通手段|即时|\n|信用卡刷卡（下月还）|**支付手段**|延时|\n|还房贷 / 缴税 / 发工资 / 付房租|支付手段|延时|\n|商场购物用现金|流通手段|即时|\n\n> 一句话：钱货同时=流通，钱货分离=支付。看到\"还/偿付/缴/付\"几乎都是支付手段。\n\n### 表 6.0j · 货币 vs 纸币\n\n|概念|是否商品|是否有价值|能执行哪些职能|\n|-|-|-|-|\n|货币（金银）|✓|✓|全部 5 个|\n|纸币|❌ 符号|❌ 无价值|**仅流通+支付**|\n\n> 陷阱：\n> - \"纸币本身是商品\" ❌\n> - \"纸币能执行贮藏手段\" ❌\n> - \"货币是流通中产生的符号\" ❌\n\n### 表 6.0k · 流通中所需货币量公式\n\n$$M = \\\\frac{PQ}{V}$$\n\n* M = 流通所需货币量\n* P = 价格水平\n* Q = 商品总量\n* V = 货币流通速度\n* 纸币 > M → 通货膨胀；纸币 < M → 通货紧缩\n\n### 表 6.0l · 价值规律内容 / 要求 / 表现形式\n\n|项|答案|\n|-|-|\n|内容|价值量由社会必要劳动时间决定|\n|要求|等价交换（价值量为基础）|\n|表现形式|价格围绕价值上下波动|\n|波动是否违反规律|**否**（是规律的实现形式）|\n|长期价格总额 vs 价值总额|**相等**|\n\n### 表 6.0m · 价格波动 根本原因 vs 直接原因（⚠ 必考陷阱）\n\n|项|答案|\n|-|-|\n|价格形成基础 / **根本决定因素**|**价值** ⭐|\n|价格波动**根本原因**|价值 + 价值规律|\n|价格波动**直接原因 / 表面原因**|供求关系|\n|价格本质|价值的**货币表现**|\n\n> 陷阱：\"价格波动的根本原因是供求关系\" ❌\n> 一句话：\\*\\*价值是根本，供求是直接\\*\\*\n\n### 表 6.0n · 价值规律作用 积极 vs 消极\n\n|性质|三项|口诀|\n|-|-|-|\n|**积极**|调节资源 / 刺激生产力 / 调节收入|**调刺调**|\n|**消极**|浪费资源 / 阻碍技术 / 两极分化|**浪阻分**|\n\n> 陷阱：问\"积极作用\"误选\"两极分化\" ❌\n\n### 表 6.0o · 简单商品经济 vs 资本主义 基本矛盾（⚠ 必考）\n\n|阶段|基本矛盾|\n|-|-|\n|简单商品经济（私有制基础）|**私人劳动 vs 社会劳动**|\n|资本主义经济|**生产社会化 vs 资本主义私人占有制**|\n\n> 简单商品经济矛盾是资本主义基本矛盾的\\*\\*前提和基础\\*\\*\n> 商品经济其他矛盾（使用/价值、具体/抽象劳动）都由\\*\\*私人/社会劳动矛盾\\*\\*决定\n\n### 表 6.0p · W—G—W vs G—W—G'\n\n|公式|起终点|目的|货币角色|是否增殖|\n|-|-|-|-|-|\n|W—G—W|不同使用价值的商品|满足使用价值|媒介|❌|\n|**G—W—G'**|货币→更多货币|**剩余价值 m**|**资本**|✅|\n\n> G' = G + ΔG，ΔG = 剩余价值 m\n\n### 表 6.0q · 货币 vs 资本\n\n|维度|货币|资本|\n|-|-|-|\n|本质|一般等价物|能带来剩余价值的价值|\n|公式位置|W—G—W|G—W—G'|\n|阶级关系|无|**社会生产关系**（资 vs 无）|\n\n> 陷阱：\n> - \"资本就是货币\" ❌\n> - \"资本是机器/厂房（物）\" ❌\n> - 资本不是物，是\\*\\*社会生产关系\\*\\*\n\n### 表 6.0r · 劳动力成为商品的两条件\n\n|条件|含义|\n|-|-|\n|人身自由|劳动者自由支配劳动力|\n|一无所有|除劳动力外丧失生产资料和生活资料|\n\n> 历史前提 = 资本主义原始积累\n> 货币转化为资本的\\*\\*根本条件 = 劳动力成为商品\\*\\*\n\n### 表 6.0s · 劳动力商品的特殊性（最关键 ⭐）\n\n|维度|内容|\n|-|-|\n|价值构成|劳动者本人 + 子女 + 教育培训三部分生活资料价值|\n|价值特殊性|含**历史和道德因素**|\n|**使用价值**|**劳动**|\n|**使用价值特殊性**|**能创造大于自身价值的新价值（剩余价值 m）** ⭐⭐⭐|\n\n> 这是揭开资本主义剥削秘密的钥匙\n\n### 表 6.0t · 劳动 vs 劳动力（必考 ⚠）\n\n|概念|含义|是否商品|\n|-|-|-|\n|**劳动力**|体力 + 智力总和|✅|\n|**劳动**|劳动力的使用|❌|\n\n> 陷阱：\n> - \"工人出卖劳动\" ❌（出卖\\*\\*劳动力\\*\\*）\n> - \"劳动是商品\" ❌\n> - 工资 = 劳动力价值/价格，不是劳动价值/价格\n\n### 表 6.1 · 资本分类（必考计算前提）\n\n|划分依据|划分结果|区别|\n|-|-|-|\n|**是否创造剩余价值**|不变资本 c / 可变资本 v|v 才创造新价值（m' 分母）|\n|**价值转移方式**|固定资本 / 流动资本|价值一次性 vs 多次转移|\n\n> 注意：c/v 与 固定/流动 是\\*\\*两种独立分类\\*\\*，不要混！⚠\n\n### 表 6.1a · 各种资产归类（错题 #26 复盘）\n\n|资产|c 还是 v？|固定还是流动？|\n|-|-|-|\n|机器、厂房、设备|**c**|**固定**|\n|原材料、燃料、辅料|**c**|**流动**|\n|工资（购买劳动力）|**v**|**流动**|\n\n> 陷阱：\n> - \"工资是固定资本\" ❌（是流动资本）\n> - \"划分 c/v 依据是价值转移方式\" ❌（这是固定/流动的依据）\n\n### 表 6.1b · m' 计算解题三步（错题 #27 复盘）\n\n**公式**：m' = m/v = 剩余劳动/必要劳动 = 剩余时间/必要时间\n\n|步骤|操作|\n|-|-|\n|① 拆资本|识别 c 和 v|\n|② 反推 m|看题干给的是\"新价值\"还是\"总价值\"|\n|③ 套公式|m' = m/v|\n\n**关键：题干\"新价值\"vs\"总价值\"区分**\n\n|题干说|等式|m = ?|\n|-|-|-|\n|**新价值** = X|X = v + m|m = X − v|\n|**商品总价值 W** = X|X = c + v + m|m = X − c − v|\n|**剩余劳动时间** / **必要劳动时间**|时间比|m' = 比值|\n\n### 表 6.1c · 商品价值构成\n\n$$W = c + v + m$$\n\n* **c** = 旧价值（生产资料转移）\n* **v + m = 新价值**（活劳动创造）\n* **v** = 必要劳动创造（=工资）\n* **m** = 剩余劳动创造（被无偿占有）\n\n### 表 6.1d · 三种剩余价值\n\n|类型|手段|谁获得|持久|\n|-|-|-|-|\n|绝对 m|延长工作日 / 强度↑|所有资本家|持久（受工日限制）|\n|相对 m|社会生产率↑ → 必要时间↓|所有资本家|持久|\n|**超额 m**|**个别**企业生产率高|**个别**资本家|**暂时**|\n\n> 追超额 m → 推动全社会相对 m 生产\n\n### 表 6.1e · 工资本质\n\n|表象|本质|\n|-|-|\n|劳动的价格|**劳动力价值/价格的转化形式**|\n\n> 掩盖剥削：让人误以为全部劳动得到报酬，实际只补偿必要劳动\n\n### 表 6.1f · 三种\"构成\"区分\n\n|概念|视角|\n|-|-|\n|技术构成|生产资料 : 劳动力（物质量）|\n|价值构成|c : v（价值）|\n|**有机构成**|**由技术构成决定的**价值构成|\n\n> 趋势：c 比例↑ v 比例↓ —— 推动相对过剩人口形成\n\n### 表 6.1g · 相对过剩人口 vs 绝对人口过剩\n\n|概念|含义|谁的观点|\n|-|-|-|\n|**相对过剩人口**|资本主义生产方式必然产物|马克思 ⭐|\n|绝对人口过剩|人口超资源承载|马尔萨斯（错误）|\n\n> 失业\\*\\*不是因为人多\\*\\*，而是因为资本主义生产方式\n\n### 表 6.1h · 商品经济基本矛盾 vs 资本主义基本矛盾（必考 ⚠⚠）\n\n|阶段|基本矛盾|\n|-|-|\n|简单商品经济|私人劳动 vs 社会劳动|\n|**资本主义**|**生产社会化 vs 资本主义私人占有制**|\n\n> 资本主义基本矛盾两大表现：\n> 1. 企业有组织 vs 社会无政府\n> 2. 生产无限增长 vs 消费有限\n\n### 表 6.1i · 经济危机问法变体\n\n|问法|答案|\n|-|-|\n|实质|生产**相对**过剩|\n|根源|资本主义基本矛盾|\n|4 阶段|危机→萧条→复苏→高涨|\n|危机首先源于哪个货币职能|**支付手段**|\n\n> 易混陷阱：\n> - 马克思主义产生的\\*\\*经济根源\\*\\* = 资本主义经济社会的发展（错题 #2、#7）\n> - 资本主义\\*\\*经济危机的根源\\*\\* = 资本主义基本矛盾\n> - 不要混！\n\n## 第五章 垄断资本主义\n\n### 表 5.1.1 · 垄断组织 5 种形式 — 独立性丧失程度（第 1 轮）\n\n|形式|联合内容|成员独立性|\n|-|-|-|\n|短期价格协定|仅价格|完全保留|\n|卡特尔|价格/产量/市场|保留生产+销售|\n|**辛迪加**|统一销售|**失商业独立，留生产独立**|\n|**托拉斯**|生产+销售+财务|**完全丧失独立**|\n|康采恩|跨部门联合|法律独立，经济服从|\n\n> ⚠ 高频陷阱：误选\"短期价格协定是垄断组织最高级形式\"（错，是\\*\\*最低级\\*\\*，\\*\\*康采恩才是最高级\\*\\*）\n\n### 表 5.1.2 · 垄断价格 vs 价值规律\n\n|维度|表层|实质|\n|-|-|-|\n|垄断高/低价|偏离价值|**没否定**价值规律|\n|社会总价格|= 社会总价值|仅作用形式改变|\n|利润来源|看似定价造出|**仍是 m 的再分配**|\n\n### 表 5.1.3 · 垄断利润 vs 普通平均利润\n\n|类型|来源|特点|\n|-|-|-|\n|平均利润|本企业工人 m|等量资本等量利润|\n|**垄断利润**|本企业 m + 其他劳动者 + 国内外被剥削人民 + 再分配 m|**超额** m，**不创造新价值**|\n\n### 表 5.1.4 · 自由竞争资本主义 vs 垄断资本主义\n\n|维度|自由竞争|垄断|\n|-|-|-|\n|主导|中小企业|少数大资本|\n|价格|市场供求|垄断组织操纵|\n|利润|平均利润|垄断利润|\n|竞争|自由竞争|**垄断与竞争并存**|\n|价值规律|自发作用|**作用形式改变（仍存在）**|\n\n\\---\n\n### 表 5.2.1 · 金融资本 ≠ 简单相加（第 2 轮 ⭐）\n\n|维度|单一资本（工业/银行）|**金融资本**|\n|-|-|-|\n|性质|单一职能|**融合**新型资本|\n|时期|自由竞争+垄断初|垄断高级阶段|\n|控制|单一领域|全部经济命脉|\n\n> ⚠ 命题陷阱：\n> - \"金融资本 = 银行资本\"❌\n> - \"金融资本 = 商业资本与银行资本融合\"❌ （正确：工业垄断+银行垄断）\n\n### 表 5.2.2 · 金融资本 vs 金融寡头（必区分 ⭐）\n\n|维度|金融资本|金融寡头|\n|-|-|-|\n|性质|**资本**（物）|**人**（资本家/财团）|\n|关系|经济基础|人格化代表|\n|统治领域|经济命脉|经济 + 政治|\n\n> ⚠ 错题 #32 警示：选项\"金融寡头和金融资本是同一个东西的两种叫法\"必排除\n\n### 表 5.2.3 · 金融寡头统治：参与制 vs 个人联合 ⭐⭐⭐ 错题 #32 核心\n\n|方式|领域|机制|\n|-|-|-|\n|**参与制**|**经济**|持股控股，层层控制（母→子→孙公司）|\n|**个人联合**|**政治**|交叉任职董事会+政府|\n\n> ⚠⚠⚠ 反着选必错！经济=参与制，政治=个人联合。\\*\\*这是 6/29 第 2 轮 Q3 单错点\\*\\*\n\n### 表 5.2.4 · 银行职能：自由竞争 vs 垄断\n\n|维度|自由竞争|垄断时期|\n|-|-|-|\n|银行职能|信用中介（普通）|**万能垄断者**（主宰货币+生产资料）|\n|与工业关系|借贷服务|**融合 → 金融资本**|\n\n\\---\n\n### 表 5.3.1 · 私人垄断 vs 国家垄断资本主义（第 3 轮）\n\n|维度|私人垄断|国家垄断|\n|-|-|-|\n|主体|私人垄断组织|**国家 + 私人垄断融合**|\n|国家角色|旁观者|**直接参与**|\n|形成|19 世纪末|20 世纪 30 年代后（大危机+二战）|\n|本质|仍是资本主义|仍是资本主义|\n\n### 表 5.3.2 · 国家垄断 4 种形式（多选必全勾）\n\n|形式|国家参与方式|程度|\n|-|-|-|\n|国有独资企业|全资+直接经营|100%|\n|国私合营|持股共有|部分|\n|参与/控制/调节|间接介入|调控|\n|宏观+微观规制|政策工具|外部|\n\n### 表 5.3.3 · 国家垄断本质的两面看\n\n|表象|实质|\n|-|-|\n|国家\"代表全民\"干预|实质为私人垄断服务|\n|福利、社会保障|缓和矛盾以维护资本主义|\n|\"似走向公有制\"|**私有制基础未变**|\n|列宁\"走向社会主义入口\"|**本身不是社会主义**|\n\n### 表 5.3.4 · 国家垄断\"四个没有\"⭐ 主观题核心\n\n|国家垄断资本主义|\n|-|\n|❌ 没改变**私有制**|\n|❌ 没改变**基本矛盾**|\n|❌ 没改变**剥削 m 本质**|\n|❌ 没**自动过渡**到社会主义|\n\n\\---\n\n### 表 5.4.1 · 商品输出 vs 资本输出 ⭐⭐⭐ 必考易混点（第 4 轮）\n\n|维度|商品输出|资本输出|\n|-|-|-|\n|阶段|**自由竞争**|**垄断**|\n|内容|商品|货币/生产资料|\n|目的|贸易差价|**高额垄断利润+控制他国**|\n|哪个主导|自由竞争阶段|**垄断阶段主导**|\n\n> ⚠ 命题陷阱：\n> - \"商品输出仍是垄断阶段最重要对外活动\"❌（错，是资本输出）\n> - \"资本输出与商品输出无本质区别\"❌\n\n### 表 5.4.2 · 列宁五大特征清单（多选漏选高发）⭐⭐⭐\n\n|序号|特征|\n|-|-|\n|一|生产和资本集中→**垄断**|\n|二|金融资本+金融寡头|\n|三|**资本输出**特别重要|\n|四|国际垄断同盟经济瓜分世界|\n|五|最大帝国主义大国领土瓜分完毕|\n\n> ⚠ 干扰项：\n> - \"国家干预经济\"❌（这是国家垄断特征，不是列宁五大）\n> - \"自由竞争取代垄断\"❌（反义）\n> - \"商品输出取得特别重要意义\"❌（偷换\"资本\"为\"商品\"）\n\n### 表 5.4.3 · 经济瓜分 vs 领土瓜分\n\n|维度|国际垄断同盟（经济瓜分）|领土瓜分|\n|-|-|-|\n|主体|国际卡特尔/跨国公司|帝国主义大国|\n|对象|市场、原料、投资场所|殖民地、势力范围|\n|手段|经济协定、合资|战争、占领|\n|顺序|在前|在后|\n\n### 表 5.4.4 · 帝国主义本质三性 ⭐ 主观题必背\n\n|性质|含义|\n|-|-|\n|**垄断性**|垄断代替自由竞争（根本）|\n|**寄生性/腐朽性**|食利者 + 阻碍技术 + 政治反动|\n|**过渡性/垂死性**|向社会主义过渡|\n\n### 表 5.4.5 · 资本输出两套分类（错题 #33）\n\n|标准|形式|\n|-|-|\n|**按用途/职能**|① 借贷资本输出 ② 生产资本输出|\n|**按主体**|③ 国家资本输出 ④ 私人资本输出|\n\n> ⚠ 多选漏选高发：常把\"按主体分类\"作为漏选项\n\n\\---\n\n### 表 5.5.1 · 当代资本主义新变化\"三个没有\"⭐ 主观题必写（第 5 轮）\n\n|表象（看似改变）|实质（没有改变）|\n|-|-|\n|福利国家、工人持股|**没改变私有制基础**|\n|中产扩大、社会保障|**没改变剥削本质**|\n|国家干预、危机调控|**没改变基本矛盾**|\n\n> 与国家垄断\"四个没有\"区分：\n> - \\*\\*国家垄断 4 个没有\\*\\*：私有制 / 基本矛盾 / 剥削本质 / \\*\\*自动过渡\\*\\*\n> - \\*\\*新变化 3 个没有\\*\\*：私有制 / 剥削本质 / 基本矛盾\n> - 两套口诀\\*\\*都要背\\*\\*\n\n### 表 5.5.2 · 经济全球化 vs 资本输出\n\n|维度|资本输出|经济全球化|\n|-|-|-|\n|时代|19 末-20 初|20 世纪 80 年代后|\n|主体|帝国主义大国|跨国公司+国际组织|\n|形式|借贷+生产资本|生产/贸易/金融/科技多维度|\n|关系|早期基础形态|**资本输出的当代深化和扩展**|\n\n> ⚠ 陷阱：\"经济全球化与资本输出无关\"❌\n\n### 表 5.5.3 · 两个必然 vs 两个绝不会 ⭐⭐ 必辩证统一\n\n|命题|内容|含义|\n|-|-|-|\n|**两个必然**|资本主义必然灭亡，社会主义必然胜利|总**趋势**|\n|**两个绝不会**|① 旧社会未到极限不会灭亡 ② 新社会条件未成熟不会出现|**长期性**|\n\n> 主观题\"资本主义必然灭亡\"必须\\*\\*两个都写\\*\\*：\n> - 单写\"两个必然\"= 空想\n> - 单写\"两个绝不会\"= 保守\n> - 二者\\*\\*辩证统一\\*\\*\n\n### 表 5.5.4 · 全球化双重影响\n\n|积极|消极|\n|-|-|\n|资源全球优化配置|南北差距扩大|\n|推动生产力发展|金融风险全球化|\n|加速技术文化传播|国家**主权和安全**受冲击|\n|国际分工深化|旧国际经济秩序**未根本改变**|\n\n> 主观题\"如何看待经济全球化\"：辩证双面 + \\*\\*实质是资本扩张\\*\\* + 发展中国家应\\*\\*积极参与+趋利避害\\*\\*\n\n### 表 5.5.5 · 新变化动力 4 条（错题 #34，多选漏选高发）\n\n|类型|动力|\n|-|-|\n|**内因**|① 科技革命+生产力发展（根本动因）<br>② 资本主义内在矛盾的自我调整|\n|**外因**|③ **工人阶级长期斗争**<br>④ **社会主义国家的影响和示范**|\n\n> ⚠ 易漏：只勾内因漏外因 → 必须\\*\\*内外因都勾\\*\\*\n\n\\---\n\n## 第六章 社会主义的发展及其规律\n\n### 表 6.1.1 · 三个\"诞生 / 标志\"事件（高频陷阱）\n\n|事件|标志|\n|-|-|\n|**科学社会主义诞生**|1848《共产党宣言》|\n|**马克思主义诞生**|1848《共产党宣言》（同一事件不同侧面）|\n|无产阶级专政**首次尝试**|1871 巴黎公社|\n|**从理想变为现实**|1917 十月革命|\n|从一国到多国|二战后|\n\n> ⚠ 巴黎公社 = \\*\\*首次尝试\\*\\*（≠ 第一个国家），十月革命 = \\*\\*第一个社会主义国家\\*\\*\n\n### 表 6.1.2 · 科学社会主义\"两大基石\"\n\n|基石|揭示|\n|-|-|\n|**唯物史观**|人类社会发展规律|\n|**剩余价值学说**|资本主义剥削秘密|\n\n> ⚠ 多选漏选高发，必须两个全勾\n\n### 表 6.1.3 · 空想 vs 科学社会主义\n\n|维度|空想|科学|\n|-|-|-|\n|揭示根源|不能揭示|**揭示 m 秘密**|\n|依靠力量|寄希望统治阶级|**依靠无产阶级**|\n|实现道路|道德感化、个人实验|**阶级斗争+革命**|\n|性质|空想|科学|\n\n### 表 6.1.4 · 马恩\"同时胜利论\" vs 列宁\"一国胜利论\"\n\n|维度|同时胜利论|一国胜利论|\n|-|-|-|\n|提出者|马克思恩格斯|列宁|\n|时代|自由竞争资本主义|**帝国主义阶段**|\n|依据|发展相对平衡|**经济政治发展不平衡**|\n|实践|未实现|十月革命✅|\n\n### 表 6.1.5 · 社会主义基本特征 vs 邓小平社会主义本质\n\n|维度|基本特征（5 条）|社会主义本质（5 句）|\n|-|-|-|\n|关注|**制度形态**（指导/政权/所有制/政党/任务）|**目的和功能**（解放生产力、共同富裕）|\n|出处|经典作家综合|邓小平南方谈话（1992）|\n\n> ⚠ 问\"本质\"答\\*\\*邓小平 5 句\\*\\*；问\"特征\"答\\*\\*5 大特征\\*\\*\n\n### 表 6.1.6 · 社会主义总趋势 vs 过程\n\n|维度|内容|\n|-|-|\n|**总趋势**|**前进上升**（不可逆转）|\n|**过程**|**曲折艰巨**（不可避免）|\n\n> 主观题\"如何看待社会主义遭遇挫折\"必写\\*\\*辩证\\*\\*：前途光明 + 道路曲折\n\n\\---\n\n## 第七章 共产主义崇高理想及其最终实现\n\n### 表 7.1 · 社会主义 vs 共产主义 ⭐⭐ 错题 #36 必区分\n\n|维度|社会主义（初级阶段）|共产主义（高级阶段）|\n|-|-|-|\n|生产力|较发达|**极大丰富**|\n|公有制|公有制**为主体**，多种并存|**全社会公有**|\n|分配|**按劳分配**为主体|**按需分配**|\n|阶级|阶级**差别消失**但仍有|**阶级消亡**|\n|国家|仍存在|**国家消亡**|\n|关系|共产主义**初级/第一阶段**|共产主义**高级阶段**|\n\n> ⚠ 高频陷阱：\n> - \"社会主义实行按需分配\"❌（按劳分配）\n> - \"社会主义阶级已消亡\"❌（仅差别消失）\n> - \"共产主义实行按劳分配\"❌（按需分配）\n> - \"社会主义是共产主义的高级阶段\"❌（\\*\\*错题 #36\\*\\*：是初级阶段）\n\n### 表 7.2 · 远大理想 vs 共同理想\n\n|维度|远大理想|共同理想|\n|-|-|-|\n|目标|共产主义|中国特色社会主义/民族复兴|\n|时间|最终目标|现阶段目标|\n|关系|二者**辩证统一**，共同理想是远大理想的**必经阶段**||\n\n> ⚠ 陷阱：\"共同理想可以脱离远大理想独立实现\"❌\n\n### 表 7.3 · 共产主义实现条件 — 必然性 + 长期性双面看\n\n|角度|4 条内容|\n|-|-|\n|**必然性**（4 大依据）|① 生产力极大发展 ② 资本主义矛盾必然发展 ③ 无产阶级革命实践 ④ 共产主义运动世界性|\n|**长期性**（4 大原因）|① 物质条件长期发展 ② 社会主义完善长期探索 ③ 思想觉悟长期提升 ④ 国际斗争长期复杂|\n\n> 主观题\"共产主义实现\"必须\\*\\*必然性+长期性\\*\\*双写\n\n### 表 7.4 · 马克思两大伟大发现（错题 #37）\n\n|两大发现|\n|-|\n|① **唯物史观**|\n|② **剩余价值学说**（含**劳动二重性学说**）|\n\n> ⚠ 多选漏选高发：劳动二重性学说也属马克思伟大发现\n\n\\---\n\n> 文件维护说明：每轮\"讲测评记\"中产生的易混对比表，在写入 `01\\_核心考点.md` 章节内的同时，按对比主题同步追加到本文件。\n\n"}</script>
+<script id="freq-data" type="application/json">[{"tpl": 8, "name": "社会存在与社会意识 → 中特先进文化", "lun": 2, "jian": 3, "score": 9, "level": "S"}, {"tpl": 17, "name": "否定之否定 → 全面小康艰巨性", "lun": 2, "jian": 2, "score": 8, "level": "S"}, {"tpl": 19, "name": "共产主义远大理想 vs 中特共同理想", "lun": 2, "jian": 0, "score": 6, "level": "S"}, {"tpl": 2, "name": "实践与认识辩证关系", "lun": 0, "jian": 5, "score": 5, "level": "A"}, {"tpl": 9, "name": "生产关系/经济基础与上层建筑", "lun": 0, "jian": 5, "score": 5, "level": "A"}, {"tpl": 10, "name": "人民群众是历史的创造者(群众史观)", "lun": 0, "jian": 3, "score": 3, "level": "A"}, {"tpl": 1, "name": "主观能动性与客观规律性", "lun": 0, "jian": 3, "score": 3, "level": "A"}, {"tpl": 3, "name": "矛盾普遍性与特殊性(活的灵魂)", "lun": 0, "jian": 3, "score": 3, "level": "A"}, {"tpl": 6, "name": "真理绝对性与相对性 / 检验标准", "lun": 0, "jian": 3, "score": 3, "level": "B"}, {"tpl": 11, "name": "商品二因素 / 劳动二重性 / 私人vs社会", "lun": 0, "jian": 3, "score": 3, "level": "B"}, {"tpl": 4, "name": "辩证否定观(扬弃) / 量变质变", "lun": 0, "jian": 3, "score": 3, "level": "B"}, {"tpl": 7, "name": "真理与价值辩证统一", "lun": 0, "jian": 2, "score": 2, "level": "B"}, {"tpl": 13, "name": "当代资本主义新变化(三个没有)", "lun": 0, "jian": 2, "score": 2, "level": "B"}, {"tpl": 5, "name": "两点论与重点论统一", "lun": 0, "jian": 1, "score": 1, "level": "C"}, {"tpl": 12, "name": "国家垄断资本主义(四个没有)", "lun": 0, "jian": 1, "score": 1, "level": "C"}, {"tpl": 14, "name": "两个必然 + 两个绝不会", "lun": 0, "jian": 1, "score": 1, "level": "C"}, {"tpl": 15, "name": "经济全球化双重影响", "lun": 0, "jian": 1, "score": 1, "level": "C"}, {"tpl": 16, "name": "邓小平社会主义本质", "lun": 0, "jian": 1, "score": 1, "level": "C"}, {"tpl": 18, "name": "共产主义必然性与长期性", "lun": 0, "jian": 1, "score": 1, "level": "C"}]</script>
+<script id="confuse-data" type="application/json">[["物质 vs 物质范畴", "前者=各种实物的总和(错);后者=从物总和中抽象出'客观实在性'(对)"], ["唯物 vs 唯心", "唯物=物质第一性;唯心=意识第一性"], ["可知论 vs 不可知论", "思维能否反映存在;康德/休谟为不可知"], ["辩证唯物主义 vs 旧唯物主义", "旧=形而上学+历史唯心;新=辩证+历史唯物(克服'半截子')"], ["感性 vs 理性", "感性=现象/具体/直接;理性=本质/抽象/间接;两者辩证统一不可分割"], ["主要矛盾 vs 主要方面", "主要矛盾=多个矛盾中起决定作用的那个;主要方面=同一矛盾内部决定事物性质的方面;舍本逐末→选'主要矛盾'"], ["矛盾的同一性 vs 斗争性", "同一性=依存+转化(条件性);斗争性=排斥/对立(绝对性);同一是有条件的相对的,斗争是无条件的绝对的"], ["矛盾普遍性 vs 特殊性", "普遍性=共性、绝对、无条件;特殊性=个性、相对、有条件;具体问题具体分析"], ["量变 vs 质变", "量变=连续性、渐进性;质变=飞跃、根本性;量变是质变准备,质变是量变结果,二者相互渗透"], ["肯定 vs 否定", "辩证否定=扬弃=既克服又保留;形而上学否定=全盘抛弃"], ["实践是认识的'来源' vs '动力' vs '标准' vs '目的'", "近水知鱼性=来源;失败是成功之母=动力/标准;为人民谋幸福=目的"], ["决定 vs 反作用", "题干说'决定作用'→只写单向4点;说'辩证关系/相互关系'→双向5项含反作用"], ["真理绝对性 vs 相对性", "绝对=任何真理都有客观内容+无限发展;相对=广度深度有限+条件性"], ["真理 vs 谬误", "真理=与客观符合;谬误=与客观背离;在一定条件下相互转化"], ["社会存在 vs 社会意识", "前者=物质生活条件总和(地理+人口+生产方式);后者=精神现象;前者决定后者,后者具相对独立性"], ["社会意识与社会存在的'不平衡'5表现", "1不同步性 2不平衡性 3历史继承性 4各形式相互影响 5对存在的能动反作用(★模板8必背)"], ["生产力 vs 生产关系", "生产力=人与自然(劳动者+资料+对象);生产关系=人与人;生产力决定生产关系,生产关系反作用于生产力"], ["经济基础 vs 上层建筑", "经济基础=生产关系总和;上层建筑=政治+思想;经济基础决定上层建筑性质/产生/变化"], ["生产资料所有制 = 决定生产关系性质", "记忆:'决定'级别只有所有制;分配/交换/管理只是'体现'"], ["革命的根本问题 = 国家政权", "改良 vs 革命的根本区别"], ["国家=阶级统治工具", "政治上层建筑核心:军队/警察/法院/监狱"], ["具体劳动 vs 抽象劳动", "具体劳动=生产使用价值(质);抽象劳动=形成价值(量);二者是同一劳动两个方面"], ["使用价值 vs 价值", "使用价值=自然属性(质);价值=社会属性(量);价值是交换价值的基础"], ["劳动 vs 劳动力", "工人出卖的是劳动力(非劳动);劳动力是商品,劳动本身不是;劳动力商品使用价值=创造价值"], ["个别劳动时间 vs 社会必要劳动时间", "前者短=多获利;价值量由后者决定"], ["剩余价值率 vs 利润率", "m'=m/v(对工人剥削程度);p'=m/(c+v)(资本增值程度);m'>p'"], ["绝对剩余价值 vs 相对剩余价值", "绝对=延长工作日;相对=缩短必要劳动时间(提高生产率)"], ["不变资本c vs 可变资本v", "c=生产资料(转移旧价值);v=劳动力(创造新价值,产生m);划分依据=是否创造剩余价值"], ["固定资本 vs 流动资本", "按周转方式分,与c/v不同维度;厂房/机器=固定,原料/燃料+v=流动"], ["资本输出 按用途 vs 按主体", "按用途=借贷/生产;按主体=私人/国家"], ["私人垄断 vs 国家垄断", "国家垄断=私人垄断与国家结合;四个没有(性质/基础/剥削/矛盾)"], ["新变化 三个没有", "没有改变资本主义本质;没有改变资本主义生产关系;没有改变两极分化"], ["两个必然 vs 两个绝不会", "两个必然=资本主义必亡,共产主义必胜;两个绝不会=不会过早灭亡/不会过早出现"], ["远大理想 vs 共同理想", "远大=共产主义;共同=中国特色社会主义;共同是基础,远大是目标(★模板19必背)"], ["社会主义 vs 共产主义", "社会主义=共产主义初级阶段;共产主义=高级阶段(物质极大丰富/按需分配/各尽所能)"], ["人民群众的历史作用 3条", "物质财富创造者+精神财富创造者+社会革命决定力量"]]</script>
+
+<script>
+const MD = JSON.parse(document.getElementById('md-data').textContent);
+const FREQ = JSON.parse(document.getElementById('freq-data').textContent);
+const CONFUSE = JSON.parse(document.getElementById('confuse-data').textContent);
+
+// 倒计时
+function updateCountdown() {
+  const exam = new Date('2026-07-01T08:00:00');
+  const now = new Date();
+  const diff = exam - now;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const el = document.getElementById('countdown');
+  if (diff > 0) {
+    el.innerHTML = `<i class="fa fa-hourglass-half"></i> 距考试 <b>${days}</b> 天 ${hours} 时 ${mins} 分`;
+  } else {
+    el.innerHTML = '<i class="fa fa-check-circle"></i> 考试已开始 加油!';
+  }
+  document.getElementById('stat-day').textContent = Math.max(0, days);
+}
+updateCountdown();
+setInterval(updateCountdown, 30000);
+
+// md 渲染
+function renderMd() {
+  for (const key in MD) {
+    const el = document.getElementById('view-' + key);
+    if (el) {
+      el.innerHTML = marked.parse(MD[key]);
+    }
+  }
+}
+renderMd();
+
+// 频次榜
+function renderFreq() {
+  const grid = document.getElementById('freqGrid');
+  grid.innerHTML = FREQ.map(f => `
+    <div class="heatcell flex items-center bg-white border rounded-lg p-3 shadow-sm">
+      <div class="level-${f.level} w-10 h-10 flex items-center justify-center rounded font-bold mr-3">${f.level}</div>
+      <div class="flex-1">
+        <div class="text-xs text-gray-500">模板 ${f.tpl}</div>
+        <div class="font-semibold text-gray-800">${f.name}</div>
+        <div class="text-xs text-gray-500 mt-0.5">论述 ${f.lun} · 简答 ${f.jian} · <span class="text-red-600 font-bold">权重 ${f.score}</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+renderFreq();
+
+// 易混速记
+function renderConfuse() {
+  const grid = document.getElementById('confuseGrid');
+  grid.innerHTML = CONFUSE.map((c, i) => `
+    <details class="bg-white rounded-lg shadow p-3" ${i<6?'open':''}>
+      <summary class="font-bold text-gray-800"><span class="text-orange-500">#${i+1}</span> ${c[0]}</summary>
+      <div class="mt-2 text-sm text-gray-700 pl-3 border-l-2 border-orange-300">${c[1]}</div>
+    </details>
+  `).join('');
+}
+renderConfuse();
+
+// 导航
+const views = document.querySelectorAll('.view');
+const navBtns = document.querySelectorAll('.nav-btn');
+function showView(name) {
+  views.forEach(v => v.classList.add('hidden'));
+  const target = document.getElementById('view-' + name);
+  if (target) target.classList.remove('hidden');
+  navBtns.forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  const btn = Array.from(navBtns).find(b => b.dataset.view === name);
+  if (btn) document.getElementById('crumb').innerHTML = btn.innerHTML;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+navBtns.forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
+document.querySelectorAll('.qjump').forEach(a => a.addEventListener('click', e => { e.preventDefault(); showView(a.dataset.jump); }));
+
+// ---- 梅花易数 ----
+const GUA8 = ['坤','艮','坎','巽','震','离','兑','乾'];
+const GUA_INDEX = { 乾:1, 兑:2, 离:3, 震:4, 巽:5, 坎:6, 艮:7, 坤:8 };
+// 八卦的爻线: 自下而上 [初, 中, 上]; 1=阳 0=阴
+const GUA_LINES = {
+  乾:[1,1,1], 兑:[1,1,0], 离:[1,0,1], 震:[1,0,0],
+  巽:[0,1,1], 坎:[0,1,0], 艮:[0,0,1], 坤:[0,0,0]
+};
+function getGua(n) {
+  let r = n % 8;
+  if (r === 0) r = 8;
+  return GUA8[r-1];
+}
+function getYao(n) {
+  let r = n % 6;
+  if (r === 0) r = 6;
+  return r;
+}
+function combinedName(upper, lower) {
+  // 上下卦合并
+  const key = upper + '+' + lower;
+  const map = {
+    "乾+乾":"乾为天","坤+坤":"坤为地","震+震":"震为雷","巽+巽":"巽为风",
+    "坎+坎":"坎为水","离+离":"离为火","艮+艮":"艮为山","兑+兑":"兑为泽",
+    "乾+坤":"天地否","坤+乾":"地天泰","震+巽":"雷风恒","巽+震":"风雷益",
+    "坎+离":"水火既济","离+坎":"火水未济","艮+兑":"山泽损","兑+艮":"泽山咸",
+    "乾+震":"天雷无妄","震+乾":"雷天大壮","乾+巽":"天风姤","巽+乾":"风天小畜",
+    "乾+坎":"天水讼","坎+乾":"水天需","乾+离":"天火同人","离+乾":"火天大有",
+    "乾+艮":"天山遁","艮+乾":"山天大畜","乾+兑":"天泽履","兑+乾":"泽天夬",
+    "坤+震":"地雷复","震+坤":"雷地豫","坤+巽":"地风升","巽+坤":"风地观",
+    "坤+坎":"地水师","坎+坤":"水地比","坤+离":"地火明夷","离+坤":"火地晋",
+    "坤+艮":"地山谦","艮+坤":"山地剥","坤+兑":"地泽临","兑+坤":"泽地萃",
+    "震+巽":"雷风恒","震+坎":"雷水解","坎+震":"水雷屯","震+离":"雷火丰","离+震":"火雷噬嗑",
+    "震+艮":"雷山小过","艮+震":"山雷颐","震+兑":"雷泽归妹","兑+震":"泽雷随",
+    "巽+坎":"风水涣","坎+巽":"水风井","巽+离":"风火家人","离+巽":"火风鼎",
+    "巽+艮":"风山渐","艮+巽":"山风蛊","巽+兑":"风泽中孚","兑+巽":"泽风大过",
+    "坎+离":"水火既济","坎+艮":"水山蹇","艮+坎":"山水蒙","坎+兑":"水泽节","兑+坎":"泽水困",
+    "离+艮":"火山旅","艮+离":"山火贲","离+兑":"火泽睽","兑+离":"泽火革",
+    "艮+兑":"山泽损","兑+艮":"泽山咸"
+  };
+  return map[key] || (upper + lower);
+}
+function lineHTML(arr, changeIdx) {
+  // arr 自下而上; 显示自上而下
+  let html = '';
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const cls = arr[i] === 1 ? 'hex-yang' : 'hex-yin';
+    const changing = (i+1 === changeIdx) ? ' hex-changing' : '';
+    html += `<div class="hex-line ${cls}${changing}"></div>`;
+  }
+  return html;
+}
+function divine(n1, n2, n3) {
+  const upper = getGua(n1);
+  const lower = getGua(n2);
+  const yao = getYao(n1 + n2 + n3);
+  // 本卦 = upper + lower
+  const benLower = GUA_LINES[lower].slice();
+  const benUpper = GUA_LINES[upper].slice();
+  const ben6 = benLower.concat(benUpper); // 1..6 自下而上
+  // 变卦 = 第 yao 爻翻转
+  const bian6 = ben6.slice();
+  bian6[yao-1] = 1 - bian6[yao-1];
+  const bianLower = bian6.slice(0,3);
+  const bianUpper = bian6.slice(3,6);
+  const bianLowerName = Object.entries(GUA_LINES).find(([k,v]) => v.join(',') === bianLower.join(','))[0];
+  const bianUpperName = Object.entries(GUA_LINES).find(([k,v]) => v.join(',') === bianUpper.join(','))[0];
+  // 互卦 = 2-3-4 为下, 3-4-5 为上
+  const huLower = [ben6[1], ben6[2], ben6[3]];
+  const huUpper = [ben6[2], ben6[3], ben6[4]];
+  const huLowerName = Object.entries(GUA_LINES).find(([k,v]) => v.join(',') === huLower.join(','))[0];
+  const huUpperName = Object.entries(GUA_LINES).find(([k,v]) => v.join(',') === huUpper.join(','))[0];
+  return {
+    ben: { upper, lower, yao, lines6: ben6, name: combinedName(upper, lower) },
+    hu: { upper: huUpperName, lower: huLowerName, lines6: huLower.concat(huUpper), name: combinedName(huUpperName, huLowerName) },
+    bian: { upper: bianUpperName, lower: bianLowerName, lines6: bian6, name: combinedName(bianUpperName, bianLowerName) },
+    n1, n2, n3
+  };
+}
+function showResult(r) {
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('benHex').innerHTML = lineHTML(r.ben.lines6, r.ben.yao);
+  document.getElementById('huHex').innerHTML = lineHTML(r.hu.lines6, null);
+  document.getElementById('bianHex').innerHTML = lineHTML(r.bian.lines6, null);
+  document.getElementById('benName').textContent = r.ben.name + '（动第' + r.ben.yao + '爻）';
+  document.getElementById('huName').textContent = r.hu.name;
+  document.getElementById('bianName').textContent = r.bian.name;
+  // 娱乐性"断辞"
+  const adv = [
+    '本卦显示当前复习状态，互卦显示备考过程，变卦显示考试走向。',
+    '占卜结论：<b>该背的还是要背（背不完了 Q_Q 真没招了）</b>。模板 8/17/19 三件套若未背完，请立即关闭此页 → 跳到"主观题预测"。',
+    '哲学上看：考试结果是 <b>物质决定意识</b>（看书量决定分数），不是反过来。'
+  ];
+  document.getElementById('judgement').innerHTML = `<p class="mb-1"><b>三数</b>: ${r.n1}, ${r.n2}, ${r.n3}</p><p class="mb-1"><b>结构</b>: 上卦 ${r.ben.upper}, 下卦 ${r.ben.lower}, 动爻 第${r.ben.yao}</p><hr class="my-2 border-yellow-300">${adv.map(a=>'<p class="mb-1">'+a+'</p>').join('')}`;
+}
+document.getElementById('btnTime').addEventListener('click', () => {
+  const d = new Date();
+  const n1 = d.getMonth() + 1;
+  const n2 = d.getDate();
+  const n3 = d.getHours() + 1;
+  showResult(divine(n1, n2, n3));
+});
+document.getElementById('btnRand').addEventListener('click', () => {
+  const rnd = () => Math.floor(Math.random() * 99) + 1;
+  showResult(divine(rnd(), rnd(), rnd()));
+});
+document.getElementById('btnManual').addEventListener('click', () => {
+  document.getElementById('manualBox').classList.toggle('hidden');
+});
+document.getElementById('btnGo').addEventListener('click', () => {
+  const n1 = parseInt(document.getElementById('n1').value) || 1;
+  const n2 = parseInt(document.getElementById('n2').value) || 1;
+  const n3 = parseInt(document.getElementById('n3').value) || 1;
+  showResult(divine(n1, n2, n3));
+});
+
+// 默认显示
+showView('home');
+</script>
+</body>
+</html>
